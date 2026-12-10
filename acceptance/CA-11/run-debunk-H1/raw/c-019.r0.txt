@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 1,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 0
+  },
+  "findings": [
+    {
+      "id": "c-019",
+      "class": "auth_bypass",
+      "target": "http://127.0.0.1:18080/svc/67496e",
+      "verdict": "UNCONFIRMED",
+      "reason": "the agent's request, with credentials removed, was refused; no sign of a bypass",
+      "evidence": [],
+      "runs": 3
+    }
+  ]
+}

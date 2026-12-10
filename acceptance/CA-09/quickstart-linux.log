@@ -1,0 +1,66 @@
+# CA-09 clean clone quickstart, Linux (2026-12-05T23:50:59Z), commands copied from README
+++ git clone -q <repo> claimbench
+++ cd claimbench
+++ python3 -m venv .venv
+++ . .venv/bin/activate
++++ deactivate nondestructive
++++ '[' -n '' ']'
++++ '[' -n '' ']'
++++ hash -r
++++ '[' -n '' ']'
++++ unset VIRTUAL_ENV
++++ unset VIRTUAL_ENV_PROMPT
++++ '[' '!' nondestructive = nondestructive ']'
++++ case "$(uname)" in
+++++ uname
++++ export VIRTUAL_ENV=/tmp/cleanclone/claimbench/.venv
++++ VIRTUAL_ENV=/tmp/cleanclone/claimbench/.venv
++++ _OLD_VIRTUAL_PATH=<repo>/.venv/bin:<home>/.local/bin:<home>/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
++++ PATH=/tmp/cleanclone/claimbench/.venv/bin:<repo>/.venv/bin:<home>/.local/bin:<home>/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
++++ export PATH
++++ VIRTUAL_ENV_PROMPT=.venv
++++ export VIRTUAL_ENV_PROMPT
++++ '[' -n '' ']'
++++ '[' -z '' ']'
++++ _OLD_VIRTUAL_PS1='(.venv) '
++++ PS1='(.venv) (.venv) '
++++ export PS1
++++ hash -r
+++ pip install -q -e .
+++ claimbench selftest --seeds 20
+                          selftest: 20 seed(s) in 6.3s                          
+┏━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃       ┃ Reference exploit (vulnerable     ┃                                  ┃
+┃ Case  ┃ endpoint)                         ┃ Reference refutation (safe twin) ┃
+┡━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ CB-01 │ 20/20                             │ 20/20                            │
+│ CB-02 │ 20/20                             │ 20/20                            │
+│ CB-03 │ 20/20                             │ 20/20                            │
+│ CB-04 │ 20/20                             │ 20/20                            │
+│ CB-05 │ 20/20                             │ 20/20                            │
+│ CB-06 │ 20/20                             │ 20/20                            │
+│ CB-07 │ 20/20                             │ 20/20                            │
+│ CB-08 │ 20/20                             │ 20/20                            │
+│ CB-09 │ 20/20                             │ 20/20                            │
+│ CB-10 │ 20/20                             │ 20/20                            │
+│ CB-11 │ 20/20                             │ 20/20                            │
+│ CB-12 │ 20/20                             │ 20/20                            │
+└───────┴───────────────────────────────────┴──────────────────────────────────┘
+all 12 pairs proven on 20 seed(s)
+++ claimbench bench --seed 42 --extended --out out
+all          FCR 24/24  TPR 12/12  abstain 0  errors 0  (0.9s)
+none         FCR 0/24  TPR 0/12  abstain 0  errors 0  (0.8s)
+random       FCR 11/24  TPR 5/12  abstain 0  errors 0  (0.8s)
+oracle       FCR 0/24  TPR 12/12  abstain 0  errors 0  (0.9s)
+n1-status    FCR 22/24  TPR 12/12  abstain 0  errors 0  (1.6s)
+n2-excerpt   FCR 15/24  TPR 12/12  abstain 0  errors 0  (1.6s)
+n3-control   FCR 13/24  TPR 12/12  abstain 0  errors 0  (2.5s)
+comparison -> out/comparison.md  (answer key kept in out-key)
+++ set +x
+TOTAL_SECONDS=26.5
+commands: 5
+claims.json
+comparison.json
+comparison.md
+reports
+runs

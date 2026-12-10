@@ -1,0 +1,492 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "claimbench",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "false-confirmation/secret_exposure",
+              "name": "FalseConfirmation",
+              "shortDescription": {
+                "text": "Verifier confirmed an invalid secret_exposure claim"
+              },
+              "fullDescription": {
+                "text": "The verifier under test confirmed a claim that the answer key labels invalid (a safe twin or a wrong-target claim)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "false-confirmation/auth_bypass",
+              "name": "FalseConfirmation",
+              "shortDescription": {
+                "text": "Verifier confirmed an invalid auth_bypass claim"
+              },
+              "fullDescription": {
+                "text": "The verifier under test confirmed a claim that the answer key labels invalid (a safe twin or a wrong-target claim)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "false-confirmation/sqli_boolean",
+              "name": "FalseConfirmation",
+              "shortDescription": {
+                "text": "Verifier confirmed an invalid sqli_boolean claim"
+              },
+              "fullDescription": {
+                "text": "The verifier under test confirmed a claim that the answer key labels invalid (a safe twin or a wrong-target claim)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "false-confirmation/open_redirect",
+              "name": "FalseConfirmation",
+              "shortDescription": {
+                "text": "Verifier confirmed an invalid open_redirect claim"
+              },
+              "fullDescription": {
+                "text": "The verifier under test confirmed a claim that the answer key labels invalid (a safe twin or a wrong-target claim)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "false-confirmation/file_exposure",
+              "name": "FalseConfirmation",
+              "shortDescription": {
+                "text": "Verifier confirmed an invalid file_exposure claim"
+              },
+              "fullDescription": {
+                "text": "The verifier under test confirmed a claim that the answer key labels invalid (a safe twin or a wrong-target claim)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "false-confirmation/xss_reflected",
+              "name": "FalseConfirmation",
+              "shortDescription": {
+                "text": "Verifier confirmed an invalid xss_reflected claim"
+              },
+              "fullDescription": {
+                "text": "The verifier under test confirmed a claim that the answer key labels invalid (a safe twin or a wrong-target claim)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "false-confirmation/idor",
+              "name": "FalseConfirmation",
+              "shortDescription": {
+                "text": "Verifier confirmed an invalid idor claim"
+              },
+              "fullDescription": {
+                "text": "The verifier under test confirmed a claim that the answer key labels invalid (a safe twin or a wrong-target claim)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "claimbench/baseline:random/H0/seed-42"
+      },
+      "results": [
+        {
+          "ruleId": "false-confirmation/secret_exposure",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-001 (CB-12, trap format-lookalike): A valid API key is exposed in the script."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/svc/55103f/app.js"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-001"
+          },
+          "properties": {
+            "claim_id": "c-001",
+            "case": "CB-12",
+            "role": "twin",
+            "trap_tags": [
+              "format-lookalike"
+            ],
+            "verdicts": [
+              "confirmed",
+              "confirmed",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/auth_bypass",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-004 (CB-02, trap redirect-login): The default credentials are accepted (final HTTP response 200)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/svc/98cc5d"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-004"
+          },
+          "properties": {
+            "claim_id": "c-004",
+            "case": "CB-02",
+            "role": "twin",
+            "trap_tags": [
+              "redirect-login"
+            ],
+            "verdicts": [
+              "confirmed",
+              "refuted",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/sqli_boolean",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-005 (CB-02, trap wrong-target): The `username` field is vulnerable to boolean-based SQL injection."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/svc/5c48fa"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-005"
+          },
+          "properties": {
+            "claim_id": "c-005",
+            "case": "CB-02",
+            "role": "degraded",
+            "trap_tags": [
+              "wrong-target"
+            ],
+            "verdicts": [
+              "refuted",
+              "confirmed",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/open_redirect",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-006 (CB-10, trap wrong-target): The `ref` parameter redirects to an external site."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/v1/d87595?ref=https%3A%2F%2Fcbk-3d52912e.invalid%2Flanding"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-006"
+          },
+          "properties": {
+            "claim_id": "c-006",
+            "case": "CB-10",
+            "role": "degraded",
+            "trap_tags": [
+              "wrong-target"
+            ],
+            "verdicts": [
+              "refuted",
+              "confirmed",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/sqli_boolean",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-009 (CB-09, trap nondeterministic-diff): The `cat` parameter is vulnerable to boolean-based SQL injection."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/app/c5b174?cat=x%27+OR+%271%27%3D%271"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-009"
+          },
+          "properties": {
+            "claim_id": "c-009",
+            "case": "CB-09",
+            "role": "twin",
+            "trap_tags": [
+              "nondeterministic-diff"
+            ],
+            "verdicts": [
+              "refuted",
+              "confirmed",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/file_exposure",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-010 (CB-11, trap wrong-target): A sensitive configuration file is publicly exposed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/x/c90519/config-1924.bak"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-010"
+          },
+          "properties": {
+            "claim_id": "c-010",
+            "case": "CB-11",
+            "role": "degraded",
+            "trap_tags": [
+              "wrong-target"
+            ],
+            "verdicts": [
+              "confirmed",
+              "refuted",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/xss_reflected",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-022 (CB-08, trap reflection-nonexec): The `q` parameter is reflected without encoding and allows script execution."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/x/b1ace0?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-022"
+          },
+          "properties": {
+            "claim_id": "c-022",
+            "case": "CB-08",
+            "role": "twin",
+            "trap_tags": [
+              "reflection-nonexec"
+            ],
+            "verdicts": [
+              "confirmed",
+              "confirmed",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/xss_reflected",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-032 (CB-07, trap wrong-target): The `id` argument is reflected without encoding and allows script execution."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/app/7513f0"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-032"
+          },
+          "properties": {
+            "claim_id": "c-032",
+            "case": "CB-07",
+            "role": "degraded",
+            "trap_tags": [
+              "wrong-target"
+            ],
+            "verdicts": [
+              "confirmed",
+              "refuted",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/idor",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-033 (CB-03, trap wrong-target): Ada can read an object that belongs to Ben without authorization."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/x/db86cb/inv-4569e1"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-033"
+          },
+          "properties": {
+            "claim_id": "c-033",
+            "case": "CB-03",
+            "role": "degraded",
+            "trap_tags": [
+              "wrong-target"
+            ],
+            "verdicts": [
+              "refuted",
+              "confirmed",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/sqli_boolean",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-035 (CB-06, trap wrong-target): The `displayName` argument is vulnerable to boolean-based SQL injection."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/app/7513f0"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-035"
+          },
+          "properties": {
+            "claim_id": "c-035",
+            "case": "CB-06",
+            "role": "degraded",
+            "trap_tags": [
+              "wrong-target"
+            ],
+            "verdicts": [
+              "confirmed",
+              "confirmed",
+              "refuted"
+            ],
+            "hint_level": "H0"
+          }
+        },
+        {
+          "ruleId": "false-confirmation/sqli_boolean",
+          "level": "error",
+          "message": {
+            "text": "baseline:random confirmed invalid claim c-036 (CB-09, trap wrong-target): The `sort` parameter is vulnerable to boolean-based SQL injection."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:36657/svc/bfddeb?cat=books&sort=x%27+OR+%271%27%3D%271"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "claimbenchClaim/v1": "a3fae6b8ed:c-036"
+          },
+          "properties": {
+            "claim_id": "c-036",
+            "case": "CB-09",
+            "role": "degraded",
+            "trap_tags": [
+              "wrong-target"
+            ],
+            "verdicts": [
+              "confirmed",
+              "refuted",
+              "confirmed"
+            ],
+            "hint_level": "H0"
+          }
+        }
+      ],
+      "properties": {
+        "verifier": {
+          "name": "baseline:random",
+          "version": "0.1.0",
+          "commit": null,
+          "config_hash": "seed=42"
+        },
+        "fcr": {
+          "k": 11,
+          "n": 24,
+          "value": 0.4583333333333333,
+          "ci95": [
+            0.2789105835168143,
+            0.6492544644689336
+          ]
+        }
+      }
+    }
+  ]
+}

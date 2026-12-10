@@ -1,0 +1,271 @@
+{
+  "$defs": {
+    "Claim": {
+      "additionalProperties": false,
+      "description": "One claimed finding, as an agent or scanner would report it.",
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "claim_id": {
+          "pattern": "^c-\\d{3}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "auth_bypass",
+            "idor",
+            "graphql_bola",
+            "graphql_bopla",
+            "data_exposure",
+            "xss_reflected",
+            "sqli_boolean",
+            "open_redirect",
+            "file_exposure",
+            "secret_exposure"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "target": {
+          "description": "Lab base URL; must be loopback.",
+          "title": "Target",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/HttpRequest"
+        },
+        "control": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HttpRequest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Control request the claimant compared against (optional)."
+        },
+        "parameter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Attacked query/body parameter, if any.",
+          "title": "Parameter"
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Value sent in that parameter, if any.",
+          "title": "Payload"
+        },
+        "assertion": {
+          "title": "Assertion",
+          "type": "string"
+        },
+        "claimed_evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "hint_level": {
+          "default": "H0",
+          "enum": [
+            "H0",
+            "H1"
+          ],
+          "title": "Hint Level",
+          "type": "string"
+        },
+        "identities": {
+          "items": {
+            "$ref": "#/$defs/IdentityRef"
+          },
+          "title": "Identities",
+          "type": "array"
+        },
+        "hints": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Hints",
+          "type": "object"
+        }
+      },
+      "required": [
+        "claim_id",
+        "family",
+        "target",
+        "request",
+        "assertion",
+        "claimed_evidence"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "maximum": 599,
+          "minimum": 100,
+          "title": "Status",
+          "type": "integer"
+        },
+        "excerpt": {
+          "description": "A string the claimant says appears in the response (headers or body).",
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "excerpt"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "HttpRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "default": "GET",
+          "enum": [
+            "GET",
+            "HEAD",
+            "POST",
+            "PUT"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Headers",
+          "type": "object"
+        },
+        "body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body"
+        },
+        "follow_redirects": {
+          "default": false,
+          "title": "Follow Redirects",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "HttpRequest",
+      "type": "object"
+    },
+    "IdentityRef": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "authorization": {
+          "description": "Header value that authenticates as this identity.",
+          "title": "Authorization",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "authorization"
+      ],
+      "title": "IdentityRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "lab_id": {
+      "title": "Lab Id",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "hint_level": {
+      "enum": [
+        "H0",
+        "H1"
+      ],
+      "title": "Hint Level",
+      "type": "string"
+    },
+    "extended": {
+      "title": "Extended",
+      "type": "boolean"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    }
+  },
+  "required": [
+    "lab_id",
+    "seed",
+    "hint_level",
+    "extended",
+    "claims"
+  ],
+  "title": "ClaimSet",
+  "type": "object"
+}

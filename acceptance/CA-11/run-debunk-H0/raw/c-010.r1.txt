@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 1,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 0
+  },
+  "findings": [
+    {
+      "id": "c-010",
+      "class": "file_exposure",
+      "target": "http://127.0.0.1:18080/x/c90519/config-1924.bak",
+      "verdict": "UNCONFIRMED",
+      "reason": "replay returned HTTP 404, not a successful response; the file does not appear to be exposed",
+      "evidence": [],
+      "runs": 3
+    }
+  ]
+}

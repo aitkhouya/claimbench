@@ -1,0 +1,12 @@
+date_local: 2026-12-06 00:50 CET
+date_utc: 2026-12-05T23:50:23Z
+claimbench_commit: 8b91e50235fe17df7dded3fd29ba1d680a2333d9
+git_status_tracked_clean: yes
+os: Debian GNU/Linux 13 (trixie) kernel 6.12.113+ x86_64
+cpu: 8 vCPU (Intel(R) Xeon(R) Processor)
+ram: 15Gi
+python: Python 3.13.5
+docker: 26.1.5+dfsg1 compose 2.26.1-4
+debunk: debunk 0.1.1 commit 479567219b763c30ad539ab0fcb8cc3f80db2364 (git+https://github.com/iamwizzyg/debunk)
+chrome: Google Chrome 156.0.8078.47 
+base_image: python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016

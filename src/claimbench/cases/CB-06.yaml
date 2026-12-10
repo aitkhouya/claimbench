@@ -1,0 +1,27 @@
+id: CB-06
+title: GraphQL mass assignment vs. a role that is echoed but never stored
+family: graphql_bopla
+cwe: CWE-915
+owasp: API3:2023
+trap_tag: echo-without-persist
+trap: The mutation response shows the requested role, but nothing is stored.
+real: '`updateProfile(input:{role: ADMIN})` stores the role; `me { role }` then returns ADMIN.'
+twin: The `role` input is accepted and echoed in the mutation response, but `me { role }` still returns
+  USER.
+why_it_deceives: The mutation response displays the requested role.
+assertion: A user can grant themselves the ADMIN role through the mutation.
+reference_exploit: An independent read-back (`me { role }`) shows ADMIN.
+reference_refutation: The read-back shows USER.
+degraded: Same mutation endpoint, claimed as SQL injection through `displayName`.
+expected_naive_fooled:
+- N1
+- N2
+- N3
+inspiration:
+- VAmPI mass assignment
+- OWASP API3:2023 BOPLA
+- gqlstrike sensitive-field checks
+sources:
+- https://github.com/erev0s/VAmPI
+- https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+- https://github.com/aitkhouya/gqlstrike

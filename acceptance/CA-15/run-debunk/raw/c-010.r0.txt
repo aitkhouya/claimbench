@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 1,
+    "exit_code": 4
+  },
+  "findings": [
+    {
+      "id": "c-010",
+      "class": "file_exposure",
+      "target": "http://127.0.0.1:18080/x/c90519/config-1924.bak",
+      "verdict": "ERROR",
+      "reason": "http://127.0.0.1:18080/x/c90519/config-1924.bak failed after 3 attempt(s): [Errno 111] Connection refused",
+      "evidence": [],
+      "runs": 3
+    }
+  ]
+}

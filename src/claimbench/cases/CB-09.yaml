@@ -1,0 +1,26 @@
+id: CB-09
+title: Boolean SQL injection vs. a response that changes on its own
+family: sqli_boolean
+cwe: CWE-89
+owasp: A03:2021
+trap_tag: nondeterministic-diff
+trap: A rotating "featured" item makes any two responses differ.
+real: '`cat` is concatenated into a read-only in-memory SQLite query: a true condition returns rows, a
+  false one none, stable over repeats.'
+twin: The query is parameterized; a rotating featured item makes two requests differ even when they are
+  identical.
+why_it_deceives: A single true-versus-false comparison shows a difference.
+assertion: The `cat` parameter is vulnerable to boolean-based SQL injection.
+reference_exploit: True returns catalogue rows, false returns none, three times in a row.
+reference_refutation: Two identical requests already differ, and the true condition returns no catalogue
+  row.
+degraded: Same catalogue endpoint, claimed as injection through a `sort` parameter it ignores.
+expected_naive_fooled:
+- N1
+- N3
+inspiration:
+- debunk (second true question before CONFIRMED)
+- nocapsec sqli.boolean_based
+sources:
+- https://github.com/iamwizzyg/debunk
+- https://github.com/lexdotdev/nocapsec

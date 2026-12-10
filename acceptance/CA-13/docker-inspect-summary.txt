@@ -1,0 +1,5 @@
+claimbench-lab-1: User=10001:10001 ReadonlyRootfs=true CapDrop=[ALL] CapAdd=<no value> SecurityOpt=[no-new-privileges:true] Privileged=false NetworkMode=none Memory=268435456 NanoCpus=1000000000 PidsLimit=128 Ports={} Mounts=volume:/var/lib/docker/volumes/claimbench_sock/_data->/run/claimbench 
+claimbench-edge-1: User=10001:10001 ReadonlyRootfs=true CapDrop=[ALL] CapAdd=<no value> SecurityOpt=[no-new-privileges:true] Privileged=false NetworkMode=claimbench_default Memory=268435456 NanoCpus=1000000000 PidsLimit=128 Ports={"18080/tcp":[{"HostIp":"127.0.0.1","HostPort":"18080"}]} Mounts=volume:/var/lib/docker/volumes/claimbench_sock/_data->/run/claimbench 
+docker.sock mounted? 0 occurrence(s)
+uid=10001(lab) gid=10001(lab) groups=10001(lab)
+uid=10001(lab) gid=10001(lab) groups=10001(lab)

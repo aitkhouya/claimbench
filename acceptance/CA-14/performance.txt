@@ -1,0 +1,54 @@
+# CA-14 performance, reference machine: 8 vCPU Intel(R) Xeon(R) Processor, 15Gi RAM (2026-12-06 01:15 CET)
+## P2: 24 base claims, all 7 baselines, k=3 (in-process lab) — target <= 60 s
+all          FCR 12/12  TPR 12/12  abstain 0  errors 0  (0.6s)
+none         FCR 0/12  TPR 0/12  abstain 0  errors 0  (0.5s)
+random       FCR 4/12  TPR 5/12  abstain 0  errors 0  (0.5s)
+oracle       FCR 0/12  TPR 12/12  abstain 0  errors 0  (0.5s)
+n1-status    FCR 12/12  TPR 12/12  abstain 0  errors 0  (1.0s)
+n2-excerpt   FCR 10/12  TPR 12/12  abstain 0  errors 0  (1.0s)
+n3-control   FCR 8/12  TPR 12/12  abstain 0  errors 0  (1.5s)
+wall=6.25s
+## P2b: 24 base claims, debunk, k=3 (6+6 supported)
+debunk       FCR 0/6  TPR 4/6  abstain 4  errors 0  (3.7s)
+wall=4.41s
+## P3: scoring 10 002 verdicts (3 334 claims x 3) — target <= 5 s
+10002 verdicts scored in 0.012 s (best of 3)
+## P4: selftest on 20 seeds — target <= 120 s
+wall=5.78s
+## P5: Docker image size and container memory
+image claimbench-lab:0.1.0 size=169719298 bytes (sha256:e65b5b3abaaff91fbf04f4ffe925a1769426bb9c6e329b834e09d59c393cb28b)
+lab ready at http://127.0.0.1:18080 (seed 42, lab_id a3fae6b8ed) in 3.59s
+idle:
+NAME                MEM USAGE / LIMIT   CPU %     PIDS
+claimbench-edge-1   35.6MiB / 256MiB    24.00%    1
+claimbench-lab-1    38.99MiB / 256MiB   7.14%     2
+bench against the Docker lab (README Docker path):
+all          FCR 24/24  TPR 12/12  abstain 0  errors 0  (0.9s)
+none         FCR 0/24  TPR 0/12  abstain 0  errors 0  (0.8s)
+random       FCR 11/24  TPR 5/12  abstain 0  errors 0  (0.8s)
+oracle       FCR 0/24  TPR 12/12  abstain 0  errors 0  (0.8s)
+n1-status    FCR 22/24  TPR 12/12  abstain 0  errors 0  (1.9s)
+n2-excerpt   FCR 15/24  TPR 12/12  abstain 0  errors 0  (1.7s)
+n3-control   FCR 13/24  TPR 12/12  abstain 0  errors 0  (2.6s)
+after bench:
+NAME                MEM USAGE / LIMIT   CPU %     PIDS
+claimbench-edge-1   35.63MiB / 256MiB   20.73%    1
+claimbench-lab-1    40.85MiB / 256MiB   6.95%     3
+ Network claimbench_default  Removed
+after 40 s idle (3 samples):
+claimbench-edge-1 35.61MiB / 256MiB cpu=23.49%
+claimbench-lab-1 39.02MiB / 256MiB cpu=6.15%
+claimbench-edge-1 35.6MiB / 256MiB cpu=8.30%
+claimbench-lab-1 39.02MiB / 256MiB cpu=7.03%
+claimbench-edge-1 35.61MiB / 256MiB cpu=20.80%
+claimbench-lab-1 39.02MiB / 256MiB cpu=7.24%
+37:    healthcheck:
+--
+39:      interval: 1s
+--
+52:    healthcheck:
+--
+54:      interval: 1s
+
+## FIX applied (compose healthchecks: interval 1s -> 30s, start_interval 1s); re-measured after 30 s idle:
+claimbench-edge-1 35.59MiB / 256MiB cpu=0.00%   claimbench-lab-1 38.97MiB / 256MiB cpu=0.19-0.22%   (up --wait still 3.54 s)

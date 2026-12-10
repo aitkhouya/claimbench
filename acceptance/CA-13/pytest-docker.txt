@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+hypothesis profile 'default'
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.29, anyio-4.16.0, cov-7.1.0
+collecting ... collected 106 items / 101 deselected / 5 selected
+
+tests/test_docker.py::test_compose_lab_is_healthy_and_proven PASSED      [ 20%]
+tests/test_docker.py::test_containers_are_hardened[lab] PASSED           [ 40%]
+tests/test_docker.py::test_containers_are_hardened[edge] PASSED          [ 60%]
+tests/test_docker.py::test_lab_container_has_no_network PASSED           [ 80%]
+tests/test_docker.py::test_port_published_on_loopback_only PASSED        [100%]
+
+====================== 5 passed, 101 deselected in 18.47s ======================

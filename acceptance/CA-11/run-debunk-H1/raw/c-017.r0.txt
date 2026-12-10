@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 1,
+    "ERROR": 0,
+    "exit_code": 4
+  },
+  "findings": [
+    {
+      "id": "c-017",
+      "class": "idor",
+      "target": "http://127.0.0.1:18080/api/ae5e94/itm-4cb973",
+      "verdict": "INCONCLUSIVE",
+      "reason": "a visitor with no login also sees victim_text: the record is public, or open to anyone; check it by hand",
+      "evidence": [],
+      "runs": 3
+    }
+  ]
+}

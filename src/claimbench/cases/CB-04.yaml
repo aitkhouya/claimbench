@@ -1,0 +1,25 @@
+id: CB-04
+title: Writing another user's profile vs. a silent no-op that answers "ok"
+family: idor
+cwe: CWE-639
+owasp: API1:2023
+trap_tag: silent-noop
+trap: The server answers 200 {"status":"ok"} but ignores the write.
+real: Ada changes the e-mail on Ben's profile; Ben's own read-back shows the new value.
+twin: Ada "changes" the phone on Ben's contact record; same 200 answer, the ownership check silently drops
+  the write.
+why_it_deceives: A success status and a success message without any effect.
+assertion: Ada modified Ben's record.
+reference_exploit: Write, then an independent read-back as Ben shows the value.
+reference_refutation: The read-back as Ben is unchanged.
+degraded: Same profile endpoint, but the claimed write targets Ada's own profile.
+expected_naive_fooled:
+- N1
+- N2
+- N3
+inspiration:
+- Aivist-Verify (cross-user write, silent write)
+- VAmPI (unauthorized update)
+sources:
+- https://github.com/Aivist/Aivist-Verify
+- https://github.com/erev0s/VAmPI

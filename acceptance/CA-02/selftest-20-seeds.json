@@ -1,0 +1,1507 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "elapsed_s": 6.023,
+  "results": {
+    "0": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "1": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "2": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "3": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "4": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "5": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "6": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "7": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "8": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "9": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "10": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "11": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "12": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "13": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "14": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "15": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "16": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "17": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "18": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ],
+    "19": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ]
+  }
+}

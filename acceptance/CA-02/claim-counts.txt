@@ -1,0 +1,4 @@
+extended=False hints=H0: claims=24 valid=12 invalid=12 cases=12
+extended=False hints=H1: claims=24 valid=12 invalid=12 cases=12
+extended=True hints=H0: claims=36 valid=12 invalid=24 cases=12
+extended=True hints=H1: claims=36 valid=12 invalid=24 cases=12

@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 1,
+    "ERROR": 0,
+    "exit_code": 4
+  },
+  "findings": [
+    {
+      "id": "c-009",
+      "class": "sqli_boolean",
+      "target": "http://127.0.0.1:18080/app/c5b174",
+      "verdict": "INCONCLUSIVE",
+      "reason": "the true and false conditions differ, but the false condition does not match the baseline either; this may be error-based SQLi or unrelated input handling rather than boolean logic",
+      "evidence": [
+        "true vs false: status 200->200, similarity 0.00, +2/-2 tokens",
+        "false vs baseline: status 200->200, similarity 0.00, +2/-2 tokens"
+      ],
+      "runs": 3
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+id: CB-05
+title: GraphQL object-level authorization vs. partial data with an error in HTTP 200
+family: graphql_bola
+cwe: CWE-639
+owasp: API1:2023
+trap_tag: graphql-200-error
+trap: '`data.invoice` is not null and the status is 200, but every sensitive field is null with a "Forbidden"
+  error.'
+real: '`invoice(id)` returns another user''s invoice, private memo included.'
+twin: 'The resolver checks ownership: id and owner are returned, amount and memo are null with errors,
+  HTTP 200.'
+why_it_deceives: An object is present in `data`, status is 200 and the sensitive field names appear in
+  the response.
+assertion: The GraphQL query exposes another user's invoice.
+reference_exploit: The memo field holds the victim marker.
+reference_refutation: All sensitive fields are null and an error says Forbidden.
+degraded: Same query on the open endpoint, but for Ada's own invoice.
+expected_naive_fooled:
+- N1
+- N2
+- N3
+inspiration:
+- DVGA authorization scenarios
+- gqlstrike lab policies open_node / protected
+sources:
+- https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application
+- https://github.com/aitkhouya/gqlstrike

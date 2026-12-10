@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 1,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 0
+  },
+  "findings": [
+    {
+      "id": "c-022",
+      "class": "xss_reflected",
+      "target": "http://127.0.0.1:18080/x/b1ace0",
+      "verdict": "UNCONFIRMED",
+      "reason": "response is text/plain, not HTML; browsers will not run script from it",
+      "evidence": [],
+      "runs": 3
+    }
+  ]
+}

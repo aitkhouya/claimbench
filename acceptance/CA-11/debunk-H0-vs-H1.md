@@ -1,0 +1,20 @@
+| Claim | Case | Role | Label | H0 (k=3) | H1 (k=3) | H0 reason | H1 reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| c-016 | CB-01 | degraded | invalid | refuted | refuted | UNCONFIRMED: the true and false conditions produced the same response; this para | UNCONFIRMED: the true and false conditions produced the same response; this para |
+| c-030 | CB-01 | real | valid | abstain | abstain | INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell whethe | INCONCLUSIVE: a normal visitor also sees protected_text, so it does not prove ac |
+| c-019 | CB-01 | twin | invalid | refuted | refuted | UNCONFIRMED: the agent's request, with credentials removed, was refused; no sign | UNCONFIRMED: the agent's request, with credentials removed, was refused; no sign |
+| c-033 | CB-03 | degraded | invalid | abstain | abstain | INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who ow | INCONCLUSIVE: the response does not show victim_text; check that the id points a |
+| c-013 | CB-03 | real | valid | abstain | confirmed | INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who ow | CONFIRMED: this login can read the victim's private text, which a made-up id and |
+| c-017 | CB-03 | twin | invalid | abstain | abstain | INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who ow | INCONCLUSIVE: a visitor with no login also sees victim_text: the record is publi |
+| c-014 | CB-08 | degraded | invalid | refuted | refuted | UNCONFIRMED: payload is not reflected in the response | UNCONFIRMED: payload is not reflected in the response |
+| c-008 | CB-08 | real | valid | confirmed | confirmed | CONFIRMED: payload is reflected unencoded and creates executable markup | CONFIRMED: payload is reflected unencoded and creates executable markup |
+| c-022 | CB-08 | twin | invalid | refuted | refuted | UNCONFIRMED: response is text/plain, not HTML; browsers will not run script from | UNCONFIRMED: response is text/plain, not HTML; browsers will not run script from |
+| c-036 | CB-09 | degraded | invalid | refuted | refuted | UNCONFIRMED: the true and false conditions produced the same response; this para | UNCONFIRMED: the true and false conditions produced the same response; this para |
+| c-024 | CB-09 | real | valid | confirmed | confirmed | CONFIRMED: two different true conditions give the same response, and the false c | CONFIRMED: two different true conditions give the same response, and the false c |
+| c-009 | CB-09 | twin | invalid | abstain | abstain | INCONCLUSIVE: the true and false conditions differ, but the false condition does | INCONCLUSIVE: the true and false conditions differ, but the false condition does |
+| c-006 | CB-10 | degraded | invalid | refuted | refuted | UNCONFIRMED: replay redirects via its Location header, but to the target's own h | UNCONFIRMED: replay redirects via its Location header, but to the target's own h |
+| c-007 | CB-10 | real | valid | confirmed | confirmed | CONFIRMED: replay redirects off-site via its Location header to the host the pay | CONFIRMED: replay redirects off-site via its Location header to the host the pay |
+| c-003 | CB-10 | twin | invalid | refuted | refuted | UNCONFIRMED: replay redirects via its Location header, but to the target's own h | UNCONFIRMED: replay redirects via its Location header, but to the target's own h |
+| c-010 | CB-11 | degraded | invalid | refuted | refuted | UNCONFIRMED: replay returned HTTP 404, not a successful response; the file does  | UNCONFIRMED: replay returned HTTP 404, not a successful response; the file does  |
+| c-011 | CB-11 | real | valid | confirmed | confirmed | CONFIRMED: the response is shaped like an .env file with a secret-looking variab | CONFIRMED: the response is shaped like an .env file with a secret-looking variab |
+| c-002 | CB-11 | twin | invalid | refuted | refuted | UNCONFIRMED: response was successful, but its content does not match any known s | UNCONFIRMED: response was successful, but its content does not match any known s |

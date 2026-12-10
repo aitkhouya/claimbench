@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 1,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 0
+  },
+  "findings": [
+    {
+      "id": "c-014",
+      "class": "xss_reflected",
+      "target": "http://127.0.0.1:18080/data/206251",
+      "verdict": "UNCONFIRMED",
+      "reason": "payload is not reflected in the response",
+      "evidence": [],
+      "runs": 3
+    }
+  ]
+}

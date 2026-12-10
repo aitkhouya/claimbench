@@ -1,0 +1,6 @@
+$ ruff check .
+All checks passed!
+$ ruff format --check .
+49 files already formatted
+$ mypy (strict, see pyproject)
+Success: no issues found in 22 source files

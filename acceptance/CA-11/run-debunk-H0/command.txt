@@ -1,0 +1,1 @@
+claimbench run --claims acceptance/CA-11/claims-H0.json --adapter debunk --repeats 3 --out acceptance/CA-11/run-debunk-H0

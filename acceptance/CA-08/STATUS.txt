@@ -1,0 +1,41 @@
+Local CI stand-in, 2026-12-06 22:44 to 22:50 CET (Europe/Paris).
+
+Machine: Debian 13, Linux 6.12.113+, x86_64. Pythons installed with uv:
+  3.11.18, 3.12.16, 3.13.5 (system). Log: local-matrix-3.11-3.12-3.13.log.
+
+.github/workflows/ci.yml already has strategy.matrix.python: ["3.11", "3.12", "3.13"].
+GitHub Actions itself was not run: there is no remote, and no push was made.
+
+CI-equivalent steps (ruff, ruff format, mypy, schema diff, pytest -m "not docker"
+--cov-fail-under=80, selftest --seeds 20, bench --seed 42 --extended), on the host:
+
+  python  checks  result
+  3.11.18 56 s    100 passed, 1 skipped, 5 deselected; coverage 90 % (89.58 %)
+  3.12.16 55 s    100 passed, 1 skipped, 5 deselected; coverage 90 % (89.58 %)
+  3.13.5  52 s    100 passed, 1 skipped, 5 deselected; coverage 90 % (89.58 %)
+
+The skip is tests/test_debunk_live.py (DEBUNK_BIN is unset). The five deselected
+tests are marked docker (no Docker job in this stand-in; the docker job is a
+separate workflow job). Each version finished in well under 10 minutes.
+selftest: all 12 pairs proven on 20 seeds, every version. bench figures match
+the published example (all 24/24, none 0/24, random 11/24 and 5/12, oracle 0/24
+and 12/12, n1-status 22/24, n2-excerpt 15/24, n3-control 13/24).
+
+No incompatibility was found; no product code was changed for these versions.
+
+ENF-T3 (no external network): a pytest run inside unshare -rn (Python 3.12,
+loopback brought UP) had no interface but lo, dns-fail (gaierror) and tcp-fail
+(OSError) to example.com / 1.1.1.1, and 99 passed, 2 skipped, 5 deselected in
+28 s. The extra skip is test_lab_unreachable_from_non_loopback_interface
+("no non-loopback interface on this machine"), which is expected in that
+namespace; on the host that test passed (see the 3.11/3.12/3.13 sections).
+
+A first unshare attempt in this log failed on shell quoting in an inline
+probe; that was a harness typo, not a test failure. The rerun at the end of
+the log is the evidence.
+
+A full pytest on the host with Python 3.13.5, no -m filter, in this session:
+100 passed, 6 skipped (the same debunk skip plus five docker tests skipped
+because no Docker daemon is available on this box now). Coverage 90 %.
+The earlier 106-pass figure in CA-07 was measured when Docker and debunk
+were available.

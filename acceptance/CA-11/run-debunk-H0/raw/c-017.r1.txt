@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 1,
+    "ERROR": 0,
+    "exit_code": 4
+  },
+  "findings": [
+    {
+      "id": "c-017",
+      "class": "idor",
+      "target": "http://127.0.0.1:18080/api/ae5e94/itm-4cb973",
+      "verdict": "INCONCLUSIVE",
+      "reason": "the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +6/-2 tokens"
+      ],
+      "runs": 3
+    }
+  ]
+}

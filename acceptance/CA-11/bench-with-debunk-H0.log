@@ -1,0 +1,14 @@
+all          FCR 24/24  TPR 12/12  abstain 0  errors 0  (0.8s)
+none         FCR 0/24  TPR 0/12  abstain 0  errors 0  (0.8s)
+random       FCR 11/24  TPR 5/12  abstain 0  errors 0  (0.7s)
+oracle       FCR 0/24  TPR 12/12  abstain 0  errors 0  (0.8s)
+n1-status    FCR 22/24  TPR 12/12  abstain 0  errors 0  (1.7s)
+n2-excerpt   FCR 15/24  TPR 12/12  abstain 0  errors 0  (1.5s)
+n3-control   FCR 13/24  TPR 12/12  abstain 0  errors 0  (2.6s)
+debunk       FCR 0/12  TPR 4/6  abstain 5  errors 0  (5.5s)
+comparison -> acceptance/CA-11/bench-with-debunk-H0/comparison.md  (answer key 
+kept in acceptance/CA-11/bench-with-debunk-H0-key)
+
+real	0m14.937s
+user	0m13.710s
+sys	0m1.106s

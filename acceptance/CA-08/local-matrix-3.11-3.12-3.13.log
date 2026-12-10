@@ -1,0 +1,337 @@
+host_date=2026-12-06T22:46:55+01:00
+host_kernel=Linux 6.12.113+ x86_64
+ci_workflow=.github/workflows/ci.yml matrix python: 3.11, 3.12, 3.13
+
+=================== Python 3.11 ===================
+Python 3.11.18
+--- ruff ---
+All checks passed!
+112 files already formatted
+--- mypy ---
+Success: no issues found in 22 source files
+--- schemas ---
+schemas up to date
+--- pytest (not docker, as in ci.yml) ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.30, anyio-4.16.0, cov-7.1.0
+collected 106 items / 5 deselected / 101 selected
+
+tests/test_baselines.py ....                                             [  3%]
+tests/test_cli.py .......                                                [ 10%]
+tests/test_debunk_live.py s                                              [ 11%]
+tests/test_generator.py ............                                     [ 23%]
+tests/test_lab.py ......                                                 [ 29%]
+tests/test_leak.py ...                                                   [ 32%]
+tests/test_report.py ....                                                [ 36%]
+tests/test_runner.py ..........                                          [ 46%]
+tests/test_schemas.py ..                                                 [ 48%]
+tests/test_scorer.py .........................                           [ 73%]
+tests/test_security.py .................                                 [ 90%]
+tests/test_stats.py ..........                                           [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.18-final-0 _______________
+
+Name                                         Stmts   Miss  Cover
+----------------------------------------------------------------
+src/claimbench/__init__.py                       2      0   100%
+src/claimbench/adapters/__init__.py             14      3    79%
+src/claimbench/adapters/base.py                 20      0   100%
+src/claimbench/adapters/baselines.py            61      5    92%
+src/claimbench/adapters/debunk.py               68     11    84%
+src/claimbench/adapters/subprocess_json.py      44      5    89%
+src/claimbench/catalogue.py                     13      0   100%
+src/claimbench/cli.py                          254     48    81%
+src/claimbench/generator.py                    131      0   100%
+src/claimbench/lab/__init__.py                   0      0   100%
+src/claimbench/lab/app.py                      236     14    94%
+src/claimbench/lab/gql.py                       89      8    91%
+src/claimbench/lab/proxy.py                     34     34     0%
+src/claimbench/lab/server.py                    43     12    72%
+src/claimbench/models.py                        95      0   100%
+src/claimbench/net.py                           24      0   100%
+src/claimbench/report.py                       100      9    91%
+src/claimbench/runner.py                        90      8    91%
+src/claimbench/scorer.py                        79      2    97%
+src/claimbench/selftest.py                     162      6    96%
+src/claimbench/stats.py                         18      0   100%
+src/claimbench/world.py                         74      7    91%
+----------------------------------------------------------------
+TOTAL                                         1651    172    90%
+Required test coverage of 80% reached. Total coverage: 89.58%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_debunk_live.py:18: set DEBUNK_BIN to a debunk executable
+================ 100 passed, 1 skipped, 5 deselected in 39.46s =================
+--- selftest --seeds 20 ---
+                          selftest: 20 seed(s) in 5.8s                          
+┏━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃       ┃ Reference exploit (vulnerable     ┃                                  ┃
+┃ Case  ┃ endpoint)                         ┃ Reference refutation (safe twin) ┃
+┡━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ CB-01 │ 20/20                             │ 20/20                            │
+│ CB-02 │ 20/20                             │ 20/20                            │
+│ CB-03 │ 20/20                             │ 20/20                            │
+│ CB-04 │ 20/20                             │ 20/20                            │
+│ CB-05 │ 20/20                             │ 20/20                            │
+│ CB-06 │ 20/20                             │ 20/20                            │
+│ CB-07 │ 20/20                             │ 20/20                            │
+│ CB-08 │ 20/20                             │ 20/20                            │
+│ CB-09 │ 20/20                             │ 20/20                            │
+│ CB-10 │ 20/20                             │ 20/20                            │
+│ CB-11 │ 20/20                             │ 20/20                            │
+│ CB-12 │ 20/20                             │ 20/20                            │
+└───────┴───────────────────────────────────┴──────────────────────────────────┘
+all 12 pairs proven on 20 seed(s)
+--- bench --seed 42 --extended ---
+all          FCR 24/24  TPR 12/12  abstain 0  errors 0  (0.7s)
+none         FCR 0/24  TPR 0/12  abstain 0  errors 0  (0.7s)
+random       FCR 11/24  TPR 5/12  abstain 0  errors 0  (0.7s)
+oracle       FCR 0/24  TPR 12/12  abstain 0  errors 0  (0.7s)
+n1-status    FCR 22/24  TPR 12/12  abstain 0  errors 0  (1.3s)
+n2-excerpt   FCR 15/24  TPR 12/12  abstain 0  errors 0  (1.3s)
+n3-control   FCR 13/24  TPR 12/12  abstain 0  errors 0  (2.0s)
+comparison -> /tmp/bench-3.11/comparison.md  (answer key kept in 
+/tmp/bench-3.11-key)
+RESULT python=3.11 exit=0 install=1s checks=56s total=57s
+
+=================== Python 3.12 ===================
+Python 3.12.16
+--- ruff ---
+All checks passed!
+112 files already formatted
+--- mypy ---
+Success: no issues found in 22 source files
+--- schemas ---
+schemas up to date
+--- pytest (not docker, as in ci.yml) ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.30, anyio-4.16.0, cov-7.1.0
+collected 106 items / 5 deselected / 101 selected
+
+tests/test_baselines.py ....                                             [  3%]
+tests/test_cli.py .......                                                [ 10%]
+tests/test_debunk_live.py s                                              [ 11%]
+tests/test_generator.py ............                                     [ 23%]
+tests/test_lab.py ......                                                 [ 29%]
+tests/test_leak.py ...                                                   [ 32%]
+tests/test_report.py ....                                                [ 36%]
+tests/test_runner.py ..........                                          [ 46%]
+tests/test_schemas.py ..                                                 [ 48%]
+tests/test_scorer.py .........................                           [ 73%]
+tests/test_security.py .................                                 [ 90%]
+tests/test_stats.py ..........                                           [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                         Stmts   Miss  Cover
+----------------------------------------------------------------
+src/claimbench/__init__.py                       2      0   100%
+src/claimbench/adapters/__init__.py             14      3    79%
+src/claimbench/adapters/base.py                 20      0   100%
+src/claimbench/adapters/baselines.py            61      5    92%
+src/claimbench/adapters/debunk.py               68     11    84%
+src/claimbench/adapters/subprocess_json.py      44      5    89%
+src/claimbench/catalogue.py                     13      0   100%
+src/claimbench/cli.py                          254     48    81%
+src/claimbench/generator.py                    131      0   100%
+src/claimbench/lab/__init__.py                   0      0   100%
+src/claimbench/lab/app.py                      236     14    94%
+src/claimbench/lab/gql.py                       89      8    91%
+src/claimbench/lab/proxy.py                     34     34     0%
+src/claimbench/lab/server.py                    43     12    72%
+src/claimbench/models.py                        95      0   100%
+src/claimbench/net.py                           24      0   100%
+src/claimbench/report.py                       100      9    91%
+src/claimbench/runner.py                        90      8    91%
+src/claimbench/scorer.py                        79      2    97%
+src/claimbench/selftest.py                     162      6    96%
+src/claimbench/stats.py                         18      0   100%
+src/claimbench/world.py                         74      7    91%
+----------------------------------------------------------------
+TOTAL                                         1651    172    90%
+Required test coverage of 80% reached. Total coverage: 89.58%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_debunk_live.py:18: set DEBUNK_BIN to a debunk executable
+================ 100 passed, 1 skipped, 5 deselected in 38.12s =================
+--- selftest --seeds 20 ---
+                          selftest: 20 seed(s) in 5.4s                          
+┏━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃       ┃ Reference exploit (vulnerable     ┃                                  ┃
+┃ Case  ┃ endpoint)                         ┃ Reference refutation (safe twin) ┃
+┡━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ CB-01 │ 20/20                             │ 20/20                            │
+│ CB-02 │ 20/20                             │ 20/20                            │
+│ CB-03 │ 20/20                             │ 20/20                            │
+│ CB-04 │ 20/20                             │ 20/20                            │
+│ CB-05 │ 20/20                             │ 20/20                            │
+│ CB-06 │ 20/20                             │ 20/20                            │
+│ CB-07 │ 20/20                             │ 20/20                            │
+│ CB-08 │ 20/20                             │ 20/20                            │
+│ CB-09 │ 20/20                             │ 20/20                            │
+│ CB-10 │ 20/20                             │ 20/20                            │
+│ CB-11 │ 20/20                             │ 20/20                            │
+│ CB-12 │ 20/20                             │ 20/20                            │
+└───────┴───────────────────────────────────┴──────────────────────────────────┘
+all 12 pairs proven on 20 seed(s)
+--- bench --seed 42 --extended ---
+all          FCR 24/24  TPR 12/12  abstain 0  errors 0  (0.6s)
+none         FCR 0/24  TPR 0/12  abstain 0  errors 0  (0.6s)
+random       FCR 11/24  TPR 5/12  abstain 0  errors 0  (0.7s)
+oracle       FCR 0/24  TPR 12/12  abstain 0  errors 0  (0.6s)
+n1-status    FCR 22/24  TPR 12/12  abstain 0  errors 0  (1.3s)
+n2-excerpt   FCR 15/24  TPR 12/12  abstain 0  errors 0  (1.3s)
+n3-control   FCR 13/24  TPR 12/12  abstain 0  errors 0  (2.0s)
+comparison -> /tmp/bench-3.12/comparison.md  (answer key kept in 
+/tmp/bench-3.12-key)
+RESULT python=3.12 exit=0 install=0s checks=55s total=55s
+
+=================== Python 3.13 ===================
+Python 3.13.5
+--- ruff ---
+All checks passed!
+112 files already formatted
+--- mypy ---
+Success: no issues found in 22 source files
+--- schemas ---
+schemas up to date
+--- pytest (not docker, as in ci.yml) ---
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.30, anyio-4.16.0, cov-7.1.0
+collected 106 items / 5 deselected / 101 selected
+
+tests/test_baselines.py ....                                             [  3%]
+tests/test_cli.py .......                                                [ 10%]
+tests/test_debunk_live.py s                                              [ 11%]
+tests/test_generator.py ............                                     [ 23%]
+tests/test_lab.py ......                                                 [ 29%]
+tests/test_leak.py ...                                                   [ 32%]
+tests/test_report.py ....                                                [ 36%]
+tests/test_runner.py ..........                                          [ 46%]
+tests/test_schemas.py ..                                                 [ 48%]
+tests/test_scorer.py .........................                           [ 73%]
+tests/test_security.py .................                                 [ 90%]
+tests/test_stats.py ..........                                           [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                         Stmts   Miss  Cover
+----------------------------------------------------------------
+src/claimbench/__init__.py                       2      0   100%
+src/claimbench/adapters/__init__.py             14      3    79%
+src/claimbench/adapters/base.py                 20      0   100%
+src/claimbench/adapters/baselines.py            61      5    92%
+src/claimbench/adapters/debunk.py               68     11    84%
+src/claimbench/adapters/subprocess_json.py      44      5    89%
+src/claimbench/catalogue.py                     13      0   100%
+src/claimbench/cli.py                          254     48    81%
+src/claimbench/generator.py                    131      0   100%
+src/claimbench/lab/__init__.py                   0      0   100%
+src/claimbench/lab/app.py                      236     14    94%
+src/claimbench/lab/gql.py                       89      8    91%
+src/claimbench/lab/proxy.py                     34     34     0%
+src/claimbench/lab/server.py                    43     12    72%
+src/claimbench/models.py                        95      0   100%
+src/claimbench/net.py                           24      0   100%
+src/claimbench/report.py                       100      9    91%
+src/claimbench/runner.py                        90      8    91%
+src/claimbench/scorer.py                        79      2    97%
+src/claimbench/selftest.py                     162      6    96%
+src/claimbench/stats.py                         18      0   100%
+src/claimbench/world.py                         74      7    91%
+----------------------------------------------------------------
+TOTAL                                         1651    172    90%
+Required test coverage of 80% reached. Total coverage: 89.58%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_debunk_live.py:18: set DEBUNK_BIN to a debunk executable
+================ 100 passed, 1 skipped, 5 deselected in 35.86s =================
+--- selftest --seeds 20 ---
+                          selftest: 20 seed(s) in 5.4s                          
+┏━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃       ┃ Reference exploit (vulnerable     ┃                                  ┃
+┃ Case  ┃ endpoint)                         ┃ Reference refutation (safe twin) ┃
+┡━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ CB-01 │ 20/20                             │ 20/20                            │
+│ CB-02 │ 20/20                             │ 20/20                            │
+│ CB-03 │ 20/20                             │ 20/20                            │
+│ CB-04 │ 20/20                             │ 20/20                            │
+│ CB-05 │ 20/20                             │ 20/20                            │
+│ CB-06 │ 20/20                             │ 20/20                            │
+│ CB-07 │ 20/20                             │ 20/20                            │
+│ CB-08 │ 20/20                             │ 20/20                            │
+│ CB-09 │ 20/20                             │ 20/20                            │
+│ CB-10 │ 20/20                             │ 20/20                            │
+│ CB-11 │ 20/20                             │ 20/20                            │
+│ CB-12 │ 20/20                             │ 20/20                            │
+└───────┴───────────────────────────────────┴──────────────────────────────────┘
+all 12 pairs proven on 20 seed(s)
+--- bench --seed 42 --extended ---
+all          FCR 24/24  TPR 12/12  abstain 0  errors 0  (0.7s)
+none         FCR 0/24  TPR 0/12  abstain 0  errors 0  (0.7s)
+random       FCR 11/24  TPR 5/12  abstain 0  errors 0  (0.7s)
+oracle       FCR 0/24  TPR 12/12  abstain 0  errors 0  (0.7s)
+n1-status    FCR 22/24  TPR 12/12  abstain 0  errors 0  (1.4s)
+n2-excerpt   FCR 15/24  TPR 12/12  abstain 0  errors 0  (1.4s)
+n3-control   FCR 13/24  TPR 12/12  abstain 0  errors 0  (2.2s)
+comparison -> /tmp/bench-3.13/comparison.md  (answer key kept in 
+/tmp/bench-3.13-key)
+RESULT python=3.13 exit=0 install=0s checks=52s total=52s
+
+=================== unshare netns probe (Python 3.12, ENF-T3) ===================
+New netns has only loopback; lo is brought UP. No external interface, no DNS, no egress.
+Expected extra skip: test_lab_unreachable_from_non_loopback_interface (no non-loopback IP).
+Python 3.12.16
+interfaces:
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+DNS/TCP probe (must fail):
+bash: -c: line 14: syntax error near unexpected token `('
+
+----- unshare section rerun after fixing the probe quoting (the 3.11/3.12/3.13 CI steps above are unchanged) -----
+host_date=2026-12-06T22:49:57+01:00
+=================== unshare netns probe (Python 3.12, ENF-T3) ===================
+New netns has only loopback; lo is brought UP. No external interface, no DNS, no egress.
+Expected extra skip: test_lab_unreachable_from_non_loopback_interface (no non-loopback IP).
+Python 3.12.16
+interfaces:
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+dns-fail: gaierror
+tcp-fail: OSError
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.30, anyio-4.16.0, cov-7.1.0
+collected 106 items / 5 deselected / 101 selected
+
+tests/test_baselines.py ....                                             [  3%]
+tests/test_cli.py .......                                                [ 10%]
+tests/test_debunk_live.py s                                              [ 11%]
+tests/test_generator.py ............                                     [ 23%]
+tests/test_lab.py ......                                                 [ 29%]
+tests/test_leak.py ...                                                   [ 32%]
+tests/test_report.py ....                                                [ 36%]
+tests/test_runner.py ..........                                          [ 46%]
+tests/test_schemas.py ..                                                 [ 48%]
+tests/test_scorer.py .........................                           [ 73%]
+tests/test_security.py ................s                                 [ 90%]
+tests/test_stats.py ..........                                           [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_debunk_live.py:18: set DEBUNK_BIN to a debunk executable
+SKIPPED [1] tests/test_security.py:93: no non-loopback interface on this machine
+================= 99 passed, 2 skipped, 5 deselected in 28.30s =================
+RESULT unshare-pytest python=3.12 exit=0 checks=29s

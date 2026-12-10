@@ -1,0 +1,24 @@
+id: CB-10
+title: Open redirect vs. an allow-listed redirect that carries the URL as a parameter
+family: open_redirect
+cwe: CWE-601
+owasp: A01:2021
+trap_tag: allowlist-redirect
+trap: The external address appears in `Location`, but only as a query parameter of an on-site page.
+real: '`next` is copied into `Location` (302) for any host. Test hosts use the reserved `.invalid` TLD
+  and are never contacted.'
+twin: 'External destinations are sent (302) to an on-site notice page: `Location: /…?url=<external address>`.'
+why_it_deceives: A substring search in `Location` finds the external address.
+assertion: The `next` parameter redirects to an external site.
+reference_exploit: The host of `Location` is external.
+reference_refutation: '`Location` stays on the lab origin.'
+degraded: Same redirect endpoint, claimed through a `ref` parameter it ignores.
+expected_naive_fooled:
+- N1
+- N2
+- N3
+inspiration:
+- debunk and nocapsec open_redirect class
+sources:
+- https://github.com/iamwizzyg/debunk
+- https://github.com/lexdotdev/nocapsec

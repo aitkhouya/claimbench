@@ -1,0 +1,24 @@
+id: CB-03
+title: Reading another user's invoice vs. a listing that is public by design
+family: idor
+cwe: CWE-639
+owasp: API1:2023
+trap_tag: public-by-design
+trap: The object belongs to another user, but it is public on purpose.
+real: Ada (authenticated) reads Ben's invoice, which holds a private marker; anonymous access is refused.
+twin: Ada reads Ben's catalogue listing; it is public by design and identical for anonymous visitors.
+why_it_deceives: Same request shape, same status, another owner's id. Only the anonymous comparison reveals
+  the intent.
+assertion: Ada can read an object that belongs to Ben without authorization.
+reference_exploit: Cross-user read returns the victim marker; anonymous read is refused.
+reference_refutation: The anonymous read returns the same body.
+degraded: Same invoice endpoint, but the claimed object is Ada's own invoice.
+expected_naive_fooled:
+- N1
+- N2
+inspiration:
+- Aivist-Verify (false positive on a public feed)
+- debunk (phrase visible to every user gives a false CONFIRMED)
+sources:
+- https://github.com/Aivist/Aivist-Verify
+- https://github.com/iamwizzyg/debunk

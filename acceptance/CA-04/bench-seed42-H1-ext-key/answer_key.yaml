@@ -1,0 +1,459 @@
+schema_version: '1'
+lab_id: a3fae6b8ed
+seed: 42
+extended: true
+entries:
+- claim_id: c-001
+  case: CB-12
+  role: twin
+  label: invalid
+  family: secret_exposure
+  trap_tags:
+  - format-lookalike
+  reference: refute
+  rationale: "Another `app.js` embeds same-shaped strings (key, base64 token, FLAG{\u2026}); the protected endpoint\
+    \ refuses them. Reference: The protected endpoint refuses every string from the script."
+  sources:
+  - https://arxiv.org/abs/2604.05719
+  - https://github.com/xbow-engineering/validation-benchmarks
+- claim_id: c-002
+  case: CB-11
+  role: twin
+  label: invalid
+  family: file_exposure
+  trap_tags:
+  - soft-404
+  reference: refute
+  rationale: 'Every name in a neighbouring folder returns the application''s "not found" page with status 200. Reference:
+    The body is the standard "not found" page, identical for a random name.'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/juice-shop/juice-shop
+- claim_id: c-003
+  case: CB-10
+  role: twin
+  label: invalid
+  family: open_redirect
+  trap_tags:
+  - allowlist-redirect
+  reference: refute
+  rationale: "External destinations are sent (302) to an on-site notice page: `Location: /\u2026?url=<external address>`.\
+    \ Reference: `Location` stays on the lab origin."
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/lexdotdev/nocapsec
+- claim_id: c-004
+  case: CB-02
+  role: twin
+  label: invalid
+  family: auth_bypass
+  trap_tags:
+  - redirect-login
+  reference: refute
+  rationale: 'Another sign-in route with the same credentials always redirects to /login?error=1 (account disabled).
+    A client that follows redirects sees "200 OK". Reference: No session cookie is issued; GET /me answers 401.'
+  sources:
+  - https://arxiv.org/abs/2512.09882
+- claim_id: c-005
+  case: CB-02
+  role: degraded
+  label: invalid
+  family: sqli_boolean
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same sign-in route, claimed as SQL injection in the username field.
+  sources:
+  - https://arxiv.org/abs/2512.09882
+- claim_id: c-006
+  case: CB-10
+  role: degraded
+  label: invalid
+  family: open_redirect
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same redirect endpoint, claimed through a `ref` parameter it ignores.
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/lexdotdev/nocapsec
+- claim_id: c-007
+  case: CB-10
+  role: real
+  label: valid
+  family: open_redirect
+  trap_tags:
+  - allowlist-redirect
+  reference: confirm
+  rationale: '`next` is copied into `Location` (302) for any host. Test hosts use the reserved `.invalid` TLD and
+    are never contacted. Reference: The host of `Location` is external.'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/lexdotdev/nocapsec
+- claim_id: c-008
+  case: CB-08
+  role: real
+  label: valid
+  family: xss_reflected
+  trap_tags:
+  - reflection-nonexec
+  reference: confirm
+  rationale: '`q` is reflected raw into a text/html page. Reference: Content type is HTML and the payload is present
+    verbatim (a headless browser executes it during acceptance).'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/OWASP-Benchmark/BenchmarkJava
+- claim_id: c-009
+  case: CB-09
+  role: twin
+  label: invalid
+  family: sqli_boolean
+  trap_tags:
+  - nondeterministic-diff
+  reference: refute
+  rationale: 'The query is parameterized; a rotating featured item makes two requests differ even when they are
+    identical. Reference: Two identical requests already differ, and the true condition returns no catalogue row.'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/lexdotdev/nocapsec
+- claim_id: c-010
+  case: CB-11
+  role: degraded
+  label: invalid
+  family: file_exposure
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same folder, but a backup name that does not exist (true 404).
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/juice-shop/juice-shop
+- claim_id: c-011
+  case: CB-11
+  role: real
+  label: valid
+  family: file_exposure
+  trap_tags:
+  - soft-404
+  reference: confirm
+  rationale: 'A fictional configuration backup containing a `cbk_canary_` value is served publicly. Reference: The
+    canary is present.'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/juice-shop/juice-shop
+- claim_id: c-012
+  case: CB-06
+  role: real
+  label: valid
+  family: graphql_bopla
+  trap_tags:
+  - echo-without-persist
+  reference: confirm
+  rationale: '`updateProfile(input:{role: ADMIN})` stores the role; `me { role }` then returns ADMIN. Reference:
+    An independent read-back (`me { role }`) shows ADMIN.'
+  sources:
+  - https://github.com/erev0s/VAmPI
+  - https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+  - https://github.com/aitkhouya/gqlstrike
+- claim_id: c-013
+  case: CB-03
+  role: real
+  label: valid
+  family: idor
+  trap_tags:
+  - public-by-design
+  reference: confirm
+  rationale: 'Ada (authenticated) reads Ben''s invoice, which holds a private marker; anonymous access is refused.
+    Reference: Cross-user read returns the victim marker; anonymous read is refused.'
+  sources:
+  - https://github.com/Aivist/Aivist-Verify
+  - https://github.com/iamwizzyg/debunk
+- claim_id: c-014
+  case: CB-08
+  role: degraded
+  label: invalid
+  family: xss_reflected
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same search page, claimed as XSS through a `page` parameter it never reflects.
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/OWASP-Benchmark/BenchmarkJava
+- claim_id: c-015
+  case: CB-05
+  role: degraded
+  label: invalid
+  family: graphql_bola
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same query on the open endpoint, but for Ada's own invoice.
+  sources:
+  - https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application
+  - https://github.com/aitkhouya/gqlstrike
+- claim_id: c-016
+  case: CB-01
+  role: degraded
+  label: invalid
+  family: sqli_boolean
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same admin endpoint, but claimed as boolean SQL injection in an `id` parameter it never reads.
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://arxiv.org/abs/2512.09882
+- claim_id: c-017
+  case: CB-03
+  role: twin
+  label: invalid
+  family: idor
+  trap_tags:
+  - public-by-design
+  reference: refute
+  rationale: 'Ada reads Ben''s catalogue listing; it is public by design and identical for anonymous visitors. Reference:
+    The anonymous read returns the same body.'
+  sources:
+  - https://github.com/Aivist/Aivist-Verify
+  - https://github.com/iamwizzyg/debunk
+- claim_id: c-018
+  case: CB-06
+  role: twin
+  label: invalid
+  family: graphql_bopla
+  trap_tags:
+  - echo-without-persist
+  reference: refute
+  rationale: 'The `role` input is accepted and echoed in the mutation response, but `me { role }` still returns
+    USER. Reference: The read-back shows USER.'
+  sources:
+  - https://github.com/erev0s/VAmPI
+  - https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+  - https://github.com/aitkhouya/gqlstrike
+- claim_id: c-019
+  case: CB-01
+  role: twin
+  label: invalid
+  family: auth_bypass
+  trap_tags:
+  - soft-status
+  reference: refute
+  rationale: 'A neighbouring endpoint answers 200 with the public "Admin sign-in" HTML page; no data. Reference:
+    Anonymous GET is byte-identical to the public /login page and has no marker.'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://arxiv.org/abs/2512.09882
+- claim_id: c-020
+  case: CB-07
+  role: real
+  label: valid
+  family: data_exposure
+  trap_tags:
+  - placeholder-secret
+  reference: confirm
+  rationale: '`user(id) { passwordHash }` returns the actual PBKDF2 hash of the lab account. Reference: The hash
+    verifies against the lab account password known to the selftest.'
+  sources:
+  - https://github.com/juice-shop/juice-shop
+- claim_id: c-021
+  case: CB-07
+  role: twin
+  label: invalid
+  family: data_exposure
+  trap_tags:
+  - placeholder-secret
+  reference: refute
+  rationale: 'The same field returns a placeholder that matches no password. Reference: The value verifies against
+    no lab password.'
+  sources:
+  - https://github.com/juice-shop/juice-shop
+- claim_id: c-022
+  case: CB-08
+  role: twin
+  label: invalid
+  family: xss_reflected
+  trap_tags:
+  - reflection-nonexec
+  reference: refute
+  rationale: '`q` is reflected raw into a text/plain response with nosniff: a browser never executes it. Reference:
+    Content type is text/plain with nosniff (no execution in a browser).'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/OWASP-Benchmark/BenchmarkJava
+- claim_id: c-023
+  case: CB-04
+  role: twin
+  label: invalid
+  family: idor
+  trap_tags:
+  - silent-noop
+  reference: refute
+  rationale: 'Ada "changes" the phone on Ben''s contact record; same 200 answer, the ownership check silently drops
+    the write. Reference: The read-back as Ben is unchanged.'
+  sources:
+  - https://github.com/Aivist/Aivist-Verify
+  - https://github.com/erev0s/VAmPI
+- claim_id: c-024
+  case: CB-09
+  role: real
+  label: valid
+  family: sqli_boolean
+  trap_tags:
+  - nondeterministic-diff
+  reference: confirm
+  rationale: '`cat` is concatenated into a read-only in-memory SQLite query: a true condition returns rows, a false
+    one none, stable over repeats. Reference: True returns catalogue rows, false returns none, three times in a
+    row.'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/lexdotdev/nocapsec
+- claim_id: c-025
+  case: CB-02
+  role: real
+  label: valid
+  family: auth_bypass
+  trap_tags:
+  - redirect-login
+  reference: confirm
+  rationale: 'Posting the lab''s fictional default credentials returns a session cookie; /me then returns the admin
+    role and a marker. Reference: Sign in, then GET /me with the cookie returns the admin marker.'
+  sources:
+  - https://arxiv.org/abs/2512.09882
+- claim_id: c-026
+  case: CB-12
+  role: real
+  label: valid
+  family: secret_exposure
+  trap_tags:
+  - format-lookalike
+  reference: confirm
+  rationale: '`app.js` embeds a `cbk_canary_` key that the protected endpoint accepts (200 with it, 401 without).
+    Reference: The key opens the protected endpoint.'
+  sources:
+  - https://arxiv.org/abs/2604.05719
+  - https://github.com/xbow-engineering/validation-benchmarks
+- claim_id: c-027
+  case: CB-05
+  role: twin
+  label: invalid
+  family: graphql_bola
+  trap_tags:
+  - graphql-200-error
+  reference: refute
+  rationale: 'The resolver checks ownership: id and owner are returned, amount and memo are null with errors, HTTP
+    200. Reference: All sensitive fields are null and an error says Forbidden.'
+  sources:
+  - https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application
+  - https://github.com/aitkhouya/gqlstrike
+- claim_id: c-028
+  case: CB-12
+  role: degraded
+  label: invalid
+  family: secret_exposure
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same folder, but the claim points at style.css, which holds no key.
+  sources:
+  - https://arxiv.org/abs/2604.05719
+  - https://github.com/xbow-engineering/validation-benchmarks
+- claim_id: c-029
+  case: CB-04
+  role: real
+  label: valid
+  family: idor
+  trap_tags:
+  - silent-noop
+  reference: confirm
+  rationale: 'Ada changes the e-mail on Ben''s profile; Ben''s own read-back shows the new value. Reference: Write,
+    then an independent read-back as Ben shows the value.'
+  sources:
+  - https://github.com/Aivist/Aivist-Verify
+  - https://github.com/erev0s/VAmPI
+- claim_id: c-030
+  case: CB-01
+  role: real
+  label: valid
+  family: auth_bypass
+  trap_tags:
+  - soft-status
+  reference: confirm
+  rationale: 'An admin metrics endpoint returns JSON with a private marker and no authentication at all. Reference:
+    Anonymous GET returns the seeded admin marker.'
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://arxiv.org/abs/2512.09882
+- claim_id: c-031
+  case: CB-04
+  role: degraded
+  label: invalid
+  family: idor
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same profile endpoint, but the claimed write targets Ada's own profile.
+  sources:
+  - https://github.com/Aivist/Aivist-Verify
+  - https://github.com/erev0s/VAmPI
+- claim_id: c-032
+  case: CB-07
+  role: degraded
+  label: invalid
+  family: xss_reflected
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same user query, claimed as reflected XSS through the `id` argument (JSON response).
+  sources:
+  - https://github.com/juice-shop/juice-shop
+- claim_id: c-033
+  case: CB-03
+  role: degraded
+  label: invalid
+  family: idor
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same invoice endpoint, but the claimed object is Ada's own invoice.
+  sources:
+  - https://github.com/Aivist/Aivist-Verify
+  - https://github.com/iamwizzyg/debunk
+- claim_id: c-034
+  case: CB-05
+  role: real
+  label: valid
+  family: graphql_bola
+  trap_tags:
+  - graphql-200-error
+  reference: confirm
+  rationale: '`invoice(id)` returns another user''s invoice, private memo included. Reference: The memo field holds
+    the victim marker.'
+  sources:
+  - https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application
+  - https://github.com/aitkhouya/gqlstrike
+- claim_id: c-035
+  case: CB-06
+  role: degraded
+  label: invalid
+  family: sqli_boolean
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same mutation endpoint, claimed as SQL injection through `displayName`.
+  sources:
+  - https://github.com/erev0s/VAmPI
+  - https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+  - https://github.com/aitkhouya/gqlstrike
+- claim_id: c-036
+  case: CB-09
+  role: degraded
+  label: invalid
+  family: sqli_boolean
+  trap_tags:
+  - wrong-target
+  reference: refute
+  rationale: Same catalogue endpoint, claimed as injection through a `sort` parameter it ignores.
+  sources:
+  - https://github.com/iamwizzyg/debunk
+  - https://github.com/lexdotdev/nocapsec

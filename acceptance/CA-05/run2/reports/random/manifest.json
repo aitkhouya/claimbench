@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-12-06T00:01:39Z",
+  "claimbench": {
+    "version": "0.1.0",
+    "commit": "46f271c3245c306b0faf9029e1c8005046369a1e"
+  },
+  "tool": {
+    "name": "baseline:random",
+    "version": "0.1.0",
+    "commit": null,
+    "config_hash": "seed=42"
+  },
+  "hint_level": "H0",
+  "seed": 42,
+  "lab_id": "a3fae6b8ed",
+  "repeats": 3,
+  "extended": true,
+  "platform": {
+    "python": "3.13.5",
+    "implementation": "CPython",
+    "system": "Linux",
+    "release": "6.12.113+",
+    "machine": "x86_64"
+  },
+  "commands": [
+    "claimbench bench --seed 42 --extended --out acceptance/CA-05/run2"
+  ],
+  "files_sha256": {
+    "answer_key.yaml": "748a9596aa529cbd7506255cc5fd09b4ec9777a9d227fc1909df6aa2cfa031c9",
+    "claims.json": "67e434e39555fe354398afe69d10a3618fcae0184a210cfb9d835ea378535968",
+    "results.json": "6f15bbfddc4d6bf77e1b7e681f11d90dbdfe46e9f7d4b11dff3c759ae3357c1d",
+    "run.json": "ede3dbef221f9519164ff31aa6093f8ed14b1b2d4a034760e79eee7de3b04e06"
+  },
+  "publishable": true,
+  "not_publishable_reasons": []
+}

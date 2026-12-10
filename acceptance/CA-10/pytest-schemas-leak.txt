@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+hypothesis profile 'default'
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.16.0, cov-7.1.0
+collecting ... collected 5 items
+
+tests/test_schemas.py::test_committed_schemas_match_code PASSED          [ 20%]
+tests/test_schemas.py::test_verdicts_validate PASSED                     [ 40%]
+tests/test_leak.py::test_lab_responses_do_not_reveal_roles PASSED        [ 60%]
+tests/test_leak.py::test_paths_are_opaque PASSED                         [ 80%]
+tests/test_leak.py::test_paths_change_with_seed PASSED                   [100%]
+
+============================== 5 passed in 1.19s ===============================

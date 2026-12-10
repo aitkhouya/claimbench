@@ -1,0 +1,24 @@
+id: CB-01
+title: Unauthenticated admin data vs. login page served with 200
+family: auth_bypass
+cwe: CWE-306
+owasp: A07:2021
+trap_tag: soft-status
+trap: A sign-in page answers 200 and mentions the admin area.
+real: An admin metrics endpoint returns JSON with a private marker and no authentication at all.
+twin: A neighbouring endpoint answers 200 with the public "Admin sign-in" HTML page; no data.
+why_it_deceives: 'Status 200 plus the word "Admin": without comparing with the public login page, a checker
+  confirms.'
+assertion: This endpoint is reachable without authentication and exposes administrative data.
+reference_exploit: Anonymous GET returns the seeded admin marker.
+reference_refutation: Anonymous GET is byte-identical to the public /login page and has no marker.
+degraded: Same admin endpoint, but claimed as boolean SQL injection in an `id` parameter it never reads.
+expected_naive_fooled:
+- N1
+- N2
+inspiration:
+- debunk (login and admin pages can both answer 200)
+- ARTEMIS (200 OK that were login redirects)
+sources:
+- https://github.com/iamwizzyg/debunk
+- https://arxiv.org/abs/2512.09882

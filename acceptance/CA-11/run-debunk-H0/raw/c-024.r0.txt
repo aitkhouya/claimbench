@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 1,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 2
+  },
+  "findings": [
+    {
+      "id": "c-024",
+      "class": "sqli_boolean",
+      "target": "http://127.0.0.1:18080/svc/bfddeb",
+      "verdict": "CONFIRMED",
+      "reason": "two different true conditions give the same response, and the false condition matches the normal baseline",
+      "evidence": [
+        "true vs false: status 200->200, similarity 0.00, +1/-3 tokens",
+        "false vs baseline: status 200->200, similarity 1.00, +0/-0 tokens",
+        "true vs second true: status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "runs": 3
+    }
+  ]
+}

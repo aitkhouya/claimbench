@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 1,
+    "ERROR": 0,
+    "exit_code": 4
+  },
+  "findings": [
+    {
+      "id": "c-033",
+      "class": "idor",
+      "target": "http://127.0.0.1:18080/x/db86cb/inv-4569e1",
+      "verdict": "INCONCLUSIVE",
+      "reason": "the response does not show victim_text; check that the id points at the victim's record and the text is on that page",
+      "evidence": [
+        "status 404->200, similarity 0.00, +4/-2 tokens"
+      ],
+      "runs": 3
+    }
+  ]
+}

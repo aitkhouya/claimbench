@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 1,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 2
+  },
+  "findings": [
+    {
+      "id": "c-011",
+      "class": "file_exposure",
+      "target": "http://127.0.0.1:18080/x/c90519/config-e332.bak",
+      "verdict": "CONFIRMED",
+      "reason": "the response is shaped like an .env file with a secret-looking variable, and a nonexistent sibling path is not",
+      "evidence": [
+        "replay status 200, catch-all status 404"
+      ],
+      "runs": 3
+    }
+  ]
+}

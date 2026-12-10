@@ -1,0 +1,13 @@
+all          FCR 24/24  TPR 12/12  abstain 0  errors 0  (0.7s)
+none         FCR 0/24  TPR 0/12  abstain 0  errors 0  (0.7s)
+random       FCR 11/24  TPR 5/12  abstain 0  errors 0  (0.7s)
+oracle       FCR 0/24  TPR 12/12  abstain 0  errors 0  (0.7s)
+n1-status    FCR 22/24  TPR 12/12  abstain 0  errors 0  (1.4s)
+n2-excerpt   FCR 15/24  TPR 12/12  abstain 0  errors 0  (1.5s)
+n3-control   FCR 13/24  TPR 12/12  abstain 0  errors 0  (2.3s)
+comparison -> acceptance/CA-04/bench-seed42-H0-ext/comparison.md  (answer key 
+kept in acceptance/CA-04/bench-seed42-H0-ext-key)
+
+real	0m8.676s
+user	0m8.086s
+sys	0m0.448s

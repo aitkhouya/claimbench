@@ -1,0 +1,13 @@
+# CA-12 in a clean clone at 00ab29d3b0c716253741363b2a946e7f0b2a3802 (2026-12-06 01:13 CET)
+$ git status --porcelain
+(empty = clean)
+++ claimbench claims --seed 42 --hints H1 --extended --out work/claims.json --key-out keys/seed42.yaml
+36 claims -> work/claims.json; answer key -> keys/seed42.yaml
+++ claimbench run --claims work/claims.json --adapter debunk --repeats 3 --out work/run-debunk
+54 verdicts {'refuted': 27, 'confirmed': 15, 'abstain': 12}; unsupported: 18 -> 
+work/run-debunk
+++ claimbench score --run work/run-debunk --key keys/seed42.yaml --claims work/claims.json --out work/report --publishable
+FCR 0/12  TPR 5/6  errors 0  publishable=True -> work/report
+++ echo exit=0
+exit=0
+++ set +x

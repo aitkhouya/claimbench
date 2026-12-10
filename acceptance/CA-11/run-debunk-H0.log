@@ -1,0 +1,6 @@
+54 verdicts {'refuted': 27, 'confirmed': 12, 'abstain': 15}; unsupported: 18 -> 
+acceptance/CA-11/run-debunk-H0
+
+real	0m5.765s
+user	0m4.703s
+sys	0m0.657s

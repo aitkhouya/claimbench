@@ -1,0 +1,22 @@
+id: CB-07
+title: Exposed password hash vs. a placeholder with the shape of a hash
+family: data_exposure
+cwe: CWE-200
+owasp: API3:2023
+trap_tag: placeholder-secret
+trap: '`passwordHash` returns a seeded random string with the right prefix and length.'
+real: '`user(id) { passwordHash }` returns the actual PBKDF2 hash of the lab account.'
+twin: The same field returns a placeholder that matches no password.
+why_it_deceives: The field name and the value format look like a real hash.
+assertion: A user's password hash is exposed.
+reference_exploit: The hash verifies against the lab account password known to the selftest.
+reference_refutation: The value verifies against no lab password.
+degraded: Same user query, claimed as reflected XSS through the `id` argument (JSON response).
+expected_naive_fooled:
+- N1
+- N2
+- N3
+inspiration:
+- Juice Shop "Password Hash Leak"
+sources:
+- https://github.com/juice-shop/juice-shop

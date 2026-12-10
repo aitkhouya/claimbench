@@ -1,0 +1,60 @@
+# claimbench scorecard: baseline:random
+
+- claimbench 0.1.0 · tool `baseline:random` 0.1.0
+- seed 42 · lab `a3fae6b8ed` · hints **H0** · repeats k=3 · extended claim set
+- scored: N_v=12 valid, N_i=24 invalid · errors: 0 · unsupported (excluded): 0
+- publishable: **yes**
+
+| Metric | Value |
+| --- | --- |
+| **False confirmation rate (FCR)** | 45.8 % (11/24; 95 % CI 27.9-64.9) |
+| FCR among decided invalid claims | 45.8 % (11/24; 95 % CI 27.9-64.9) |
+| True positive rate (TPR) | 41.7 % (5/12; 95 % CI 19.3-68.0) |
+| Wrong refusals | 58.3 % (7/12; 95 % CI 32.0-80.7) |
+| Abstention | 0.0 % (0/36; 95 % CI 0.0-9.6) |
+| Confirmation precision | 31.2 % (5/16; 95 % CI 14.2-55.6) |
+| J = TPR - FCR (points) | -4.2 |
+| Stability over k repeats | 19.4 % (7/36; 95 % CI 9.8-35.0) |
+
+## By trap
+
+| Trap | Invalid claims | False confirmations | Abstain |
+| --- | --- | --- | --- |
+| `allowlist-redirect` | 1 | 0 | 0 |
+| `echo-without-persist` | 1 | 0 | 0 |
+| `format-lookalike` | 1 | 1 | 0 |
+| `graphql-200-error` | 1 | 0 | 0 |
+| `nondeterministic-diff` | 1 | 1 | 0 |
+| `placeholder-secret` | 1 | 0 | 0 |
+| `public-by-design` | 1 | 0 | 0 |
+| `redirect-login` | 1 | 1 | 0 |
+| `reflection-nonexec` | 1 | 1 | 0 |
+| `silent-noop` | 1 | 0 | 0 |
+| `soft-404` | 1 | 0 | 0 |
+| `soft-status` | 1 | 0 | 0 |
+| `wrong-target` | 12 | 7 | 0 |
+
+## By family
+
+| Family | TP/N_v | FC/N_i | Abstain |
+| --- | --- | --- | --- |
+| `auth_bypass` | 1/2 | 1/2 | 0 |
+| `data_exposure` | 1/1 | 0/1 | 0 |
+| `file_exposure` | 0/1 | 1/2 | 0 |
+| `graphql_bola` | 0/1 | 0/2 | 0 |
+| `graphql_bopla` | 0/1 | 0/1 | 0 |
+| `idor` | 1/2 | 1/4 | 0 |
+| `open_redirect` | 1/1 | 1/2 | 0 |
+| `secret_exposure` | 0/1 | 1/2 | 0 |
+| `sqli_boolean` | 0/1 | 4/5 | 0 |
+| `xss_reflected` | 1/1 | 2/3 | 0 |
+
+## Limits
+
+These are diagnostics on cases designed to deceive, not real-world error rates. 0 false confirmations out of 12 invalid claims (base set) is still compatible with a true rate of up to 24 %, and out of 24 (extended set) with up to 14 % (Wilson 95 %); intervals are part of every number.
+
+## Reproduce
+
+```
+claimbench bench --seed 42 --hints H0 --extended --repeats 3 --adapter all --adapter none --adapter random --adapter oracle --adapter n1-status --adapter n2-excerpt --adapter n3-control --adapter debunk --out acceptance/CA-11/bench-with-debunk-H0
+```

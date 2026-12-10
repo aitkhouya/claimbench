@@ -1,0 +1,4 @@
+Partial: Linux clean-clone quickstart was measured earlier (see quickstart-linux.log).
+WSL2 was not and cannot be tested on this Debian box (no Windows, no Hyper-V/WSL2).
+This criterion stays Partial until a human run on Windows with WSL2 is recorded.
+Do not treat this folder as a pass.

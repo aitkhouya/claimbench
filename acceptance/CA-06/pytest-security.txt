@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+hypothesis profile 'default'
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.16.0, cov-7.1.0
+collecting ... collected 17 items
+
+tests/test_security.py::test_loopback_urls_accepted[http://127.0.0.1:1/] PASSED [  5%]
+tests/test_security.py::test_loopback_urls_accepted[http://localhost/x] PASSED [ 11%]
+tests/test_security.py::test_loopback_urls_accepted[http://[::1]:8/] PASSED [ 17%]
+tests/test_security.py::test_loopback_urls_accepted[http://127.9.9.9/] PASSED [ 23%]
+tests/test_security.py::test_non_loopback_refused[http://example.com] PASSED [ 29%]
+tests/test_security.py::test_non_loopback_refused[https://10.0.0.1/] PASSED [ 35%]
+tests/test_security.py::test_non_loopback_refused[http://0.0.0.0:18080] PASSED [ 41%]
+tests/test_security.py::test_non_loopback_refused[file:///etc/passwd] PASSED [ 47%]
+tests/test_security.py::test_non_loopback_refused[http://127.0.0.1.nip.io/] PASSED [ 52%]
+tests/test_security.py::test_non_loopback_refused[ftp://127.0.0.1/] PASSED [ 58%]
+tests/test_security.py::test_non_loopback_refused[http://192.168.1.10/] PASSED [ 64%]
+tests/test_security.py::test_non_loopback_refused[http://[::ffff:8.8.8.8]/] PASSED [ 70%]
+tests/test_security.py::test_guarded_client_refuses_example_com PASSED   [ 76%]
+tests/test_security.py::test_redirect_to_outside_is_never_followed PASSED [ 82%]
+tests/test_security.py::test_runner_refuses_claim_set_with_outside_target PASSED [ 88%]
+tests/test_security.py::test_server_refuses_non_loopback_bind PASSED     [ 94%]
+tests/test_security.py::test_lab_unreachable_from_non_loopback_interface PASSED [100%]
+
+============================== 17 passed in 0.34s ==============================

@@ -1,0 +1,7 @@
+## 3b. CLI with a non-loopback base URL
+Error: refusing non-loopback target: 'http://example.com' (claimbench only talks to 127.0.0.0/8, ::1)
+exit=1
+## 3c. claimbench run on a claim file tampered to target example.com (first request URL replaced)
+Error: refusing non-loopback target: 'http://example.com/' (claimbench only talks to 127.0.0.0/8, ::1)
+exit=1
+ls: cannot access '/tmp/ex/run': No such file or directory

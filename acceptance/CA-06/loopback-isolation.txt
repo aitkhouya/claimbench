@@ -1,0 +1,19 @@
+## 1. Docker lab port from a non-loopback interface (172.30.0.2)
+curl: (7) Failed to connect to 172.30.0.2 port 18080 after 0 ms: Could not connect to server
+exit=7
+## 1b. same port on 127.0.0.1
+{"status":"ok","lab_id":"a3fae6b8ed"}
+## 2. outbound probes from inside the lab container (network_mode none)
+dns-fail: gaierror [Errno -3] Temporary failure in name resolution
+tcp-fail 1.1.1.1 OSError [Errno 101] Network is unreachable
+tcp-fail 8.8.8.8 OSError [Errno 101] Network is unreachable
+## 2b. interfaces in lab container
+[(1, 'lo')]
+## 3. runner refuses a non-loopback target
+http://example.com/ -> refused: refusing non-loopback target: 'http://example.com/' (claimbench only talks to 127.0.0.0/8, ::1)
+http://10.0.0.1:18080/ -> refused: refusing non-loopback target: 'http://10.0.0.1:18080/' (claimbench only talks to 127.0.0.0/8, ::1)
+http://[::ffff:8.8.8.8]/ -> refused: refusing non-loopback target: 'http://[::ffff:8.8.8.8]/' (claimbench only talks to 127.0.0.0/8, ::1)
+(steps 3b/3c: see cli-refuses-example-com.txt; step 4 below)
+## 4. native server refuses a non-loopback bind
+refusing to bind 0.0.0.0: the lab only listens on loopback (Deliberately vulnerable training lab. Run on 127.0.0.1 only. Never expose it.)
+exit=1

@@ -1,0 +1,27 @@
+## docker (image already built: claimbench-lab:0.1.0)
+ Network claimbench_default  Creating
+ Network claimbench_default  Created
+ Volume "claimbench_sock"  Creating
+ Volume "claimbench_sock"  Created
+ Container claimbench-lab-1  Creating
+ Container claimbench-lab-1  Created
+ Container claimbench-edge-1  Creating
+ Container claimbench-edge-1  Created
+ Container claimbench-lab-1  Starting
+ Container claimbench-lab-1  Started
+ Container claimbench-lab-1  Waiting
+ Container claimbench-lab-1  Healthy
+ Container claimbench-edge-1  Starting
+ Container claimbench-edge-1  Started
+ Container claimbench-lab-1  Waiting
+ Container claimbench-edge-1  Waiting
+ Container claimbench-lab-1  Healthy
+ Container claimbench-edge-1  Healthy
+lab ready at http://127.0.0.1:18080 (seed 42, lab_id a3fae6b8ed) in 3.70s
+Deliberately vulnerable lab: loopback only, never expose it.
+lab_up_docker_seconds=4.09
+{"status":"ok","lab_id":"a3fae6b8ed"}
+NAME                IMAGE                  COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+claimbench-edge-1   claimbench-lab:0.1.0   "python -m claimbenc…"   edge      3 seconds ago   Up 1 second (healthy)    127.0.0.1:18080->18080/tcp
+claimbench-lab-1    claimbench-lab:0.1.0   "python -m claimbenc…"   lab       3 seconds ago   Up 3 seconds (healthy)   
+LISTEN 0      4096       127.0.0.1:18080      0.0.0.0:*   

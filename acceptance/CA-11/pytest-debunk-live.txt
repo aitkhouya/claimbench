@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+hypothesis profile 'default'
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.16.0, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_debunk_live.py::test_debunk_end_to_end PASSED                 [100%]
+
+============================== 1 passed in 2.26s ===============================

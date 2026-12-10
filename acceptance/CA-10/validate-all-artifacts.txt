@@ -1,0 +1,8 @@
+case        documents validated: 12
+verdict     documents validated: 3024
+claim       documents validated: 144
+claimset    documents validated: 4
+answer-key  documents validated: 4
+schema failures: 0
+claims scanned for revealing words/fields: 144; leaks: 0
+(the assertion text is excluded from the word scan: it is identical for both sides of a pair by design)

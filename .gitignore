@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+runs/
+keys/
+*.egg-info/
+/dist/
+/build/
+.claimbench/
+
+.venv-*/
+
+# secrets and local env files
+.env
+.env.*
+!.env.example
+.hypothesis/

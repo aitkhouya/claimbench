@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 1,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 2
+  },
+  "findings": [
+    {
+      "id": "c-013",
+      "class": "idor",
+      "target": "http://127.0.0.1:18080/x/db86cb/inv-ef1d01",
+      "verdict": "CONFIRMED",
+      "reason": "this login can read the victim's private text, which a made-up id and a logged-out visitor cannot",
+      "evidence": [
+        "made-up id status 404, logged-out status 401"
+      ],
+      "runs": 3
+    }
+  ]
+}

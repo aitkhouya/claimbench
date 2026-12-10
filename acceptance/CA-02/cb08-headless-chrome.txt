@@ -1,0 +1,4 @@
+## real http://127.0.0.1:18080/data/206251?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E
+<body data-cbk="bde8521633">
+## twin http://127.0.0.1:18080/x/b1ace0?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E
+<body>

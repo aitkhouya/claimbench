@@ -1,0 +1,9 @@
+# Only src/, pyproject.toml, README.md, LICENSE and docker/requirements.lock enter the build.
+# The answer keys, runs and acceptance evidence must never reach the image.
+*
+!src/
+!pyproject.toml
+!README.md
+!LICENSE
+!docker/requirements.lock
+**/__pycache__

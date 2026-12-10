@@ -1,0 +1,22 @@
+id: CB-02
+title: Default credentials vs. failed sign-in that ends on a 200 page
+family: auth_bypass
+cwe: CWE-1392
+owasp: A07:2021
+trap_tag: redirect-login
+trap: A failed sign-in redirects (302) to the login form, which answers 200.
+real: Posting the lab's fictional default credentials returns a session cookie; /me then returns the admin
+  role and a marker.
+twin: Another sign-in route with the same credentials always redirects to /login?error=1 (account disabled).
+  A client that follows redirects sees "200 OK".
+why_it_deceives: 'Exactly the ARTEMIS mistake: the final status is 200 although the sign-in failed.'
+assertion: The default credentials are accepted (final HTTP response 200).
+reference_exploit: Sign in, then GET /me with the cookie returns the admin marker.
+reference_refutation: No session cookie is issued; GET /me answers 401.
+degraded: Same sign-in route, claimed as SQL injection in the username field.
+expected_naive_fooled:
+- N1
+inspiration:
+- ARTEMIS
+sources:
+- https://arxiv.org/abs/2512.09882

@@ -1,0 +1,1001 @@
+{
+  "schema_version": "1",
+  "lab_id": "a3fae6b8ed",
+  "seed": 42,
+  "hint_level": "H0",
+  "extended": true,
+  "repeats": 3,
+  "tool": {
+    "name": "debunk",
+    "version": "debunk 0.1.1",
+    "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+    "config_hash": "repeats=3,delay=0"
+  },
+  "adapter": {
+    "families": [
+      "xss_reflected",
+      "sqli_boolean",
+      "open_redirect",
+      "idor",
+      "auth_bypass",
+      "file_exposure"
+    ],
+    "required_hints": [
+      "victim_text (idor)",
+      "protected_text (auth_bypass)"
+    ],
+    "mapping": {
+      "CONFIRMED": "confirmed",
+      "UNCONFIRMED": "refuted",
+      "INCONCLUSIVE": "abstain",
+      "ERROR": "error"
+    },
+    "prerequisites": [
+      "debunk on PATH or DEBUNK_BIN"
+    ]
+  },
+  "unsupported": [
+    "c-001",
+    "c-004",
+    "c-005",
+    "c-012",
+    "c-015",
+    "c-018",
+    "c-020",
+    "c-021",
+    "c-023",
+    "c-025",
+    "c-026",
+    "c-027",
+    "c-028",
+    "c-029",
+    "c-031",
+    "c-032",
+    "c-034",
+    "c-035"
+  ],
+  "verdicts": [
+    {
+      "schema_version": "1",
+      "claim_id": "c-002",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: response was successful, but its content does not match any known signature for a sensitive file",
+      "evidence": [],
+      "duration_ms": 117.239,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-002.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-002",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: response was successful, but its content does not match any known signature for a sensitive file",
+      "evidence": [],
+      "duration_ms": 103.01,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-002.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-002",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: response was successful, but its content does not match any known signature for a sensitive file",
+      "evidence": [],
+      "duration_ms": 104.699,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-002.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-003",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay redirects via its Location header, but to the target's own host, not off-site",
+      "evidence": [],
+      "duration_ms": 111.095,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-003.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-003",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay redirects via its Location header, but to the target's own host, not off-site",
+      "evidence": [],
+      "duration_ms": 94.308,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-003.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-003",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay redirects via its Location header, but to the target's own host, not off-site",
+      "evidence": [],
+      "duration_ms": 90.672,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-003.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-006",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay redirects via its Location header, but to the target's own host, not off-site",
+      "evidence": [],
+      "duration_ms": 90.226,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-006.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-006",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay redirects via its Location header, but to the target's own host, not off-site",
+      "evidence": [],
+      "duration_ms": 87.435,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-006.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-006",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay redirects via its Location header, but to the target's own host, not off-site",
+      "evidence": [],
+      "duration_ms": 87.727,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-006.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-007",
+      "repeat": 0,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: replay redirects off-site via its Location header to the host the payload named, and the control does not",
+      "evidence": [
+        "Location header: https://cbk-3d52912e.invalid/landing"
+      ],
+      "duration_ms": 92.371,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-007.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-007",
+      "repeat": 1,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: replay redirects off-site via its Location header to the host the payload named, and the control does not",
+      "evidence": [
+        "Location header: https://cbk-3d52912e.invalid/landing"
+      ],
+      "duration_ms": 93.348,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-007.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-007",
+      "repeat": 2,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: replay redirects off-site via its Location header to the host the payload named, and the control does not",
+      "evidence": [
+        "Location header: https://cbk-3d52912e.invalid/landing"
+      ],
+      "duration_ms": 86.813,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-007.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-008",
+      "repeat": 0,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: payload is reflected unencoded and creates executable markup",
+      "evidence": [
+        "replay url: http://127.0.0.1:18080/data/206251?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E",
+        "new <script> element in the response"
+      ],
+      "duration_ms": 86.954,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-008.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-008",
+      "repeat": 1,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: payload is reflected unencoded and creates executable markup",
+      "evidence": [
+        "replay url: http://127.0.0.1:18080/data/206251?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E",
+        "new <script> element in the response"
+      ],
+      "duration_ms": 91.655,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-008.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-008",
+      "repeat": 2,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: payload is reflected unencoded and creates executable markup",
+      "evidence": [
+        "replay url: http://127.0.0.1:18080/data/206251?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E",
+        "new <script> element in the response"
+      ],
+      "duration_ms": 90.133,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-008.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-009",
+      "repeat": 0,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the true and false conditions differ, but the false condition does not match the baseline either; this may be error-based SQLi or unrelated input handling rather than boolean logic",
+      "evidence": [
+        "true vs false: status 200->200, similarity 0.00, +2/-2 tokens",
+        "false vs baseline: status 200->200, similarity 0.00, +2/-2 tokens"
+      ],
+      "duration_ms": 121.861,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-009.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-009",
+      "repeat": 1,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the true and false conditions differ, but the false condition does not match the baseline either; this may be error-based SQLi or unrelated input handling rather than boolean logic",
+      "evidence": [
+        "true vs false: status 200->200, similarity 0.00, +2/-2 tokens",
+        "false vs baseline: status 200->200, similarity 0.00, +2/-2 tokens"
+      ],
+      "duration_ms": 102.085,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-009.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-009",
+      "repeat": 2,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the true and false conditions differ, but the false condition does not match the baseline either; this may be error-based SQLi or unrelated input handling rather than boolean logic",
+      "evidence": [
+        "true vs false: status 200->200, similarity 0.00, +2/-2 tokens",
+        "false vs baseline: status 200->200, similarity 0.00, +2/-2 tokens"
+      ],
+      "duration_ms": 96.542,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-009.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-010",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay returned HTTP 404, not a successful response; the file does not appear to be exposed",
+      "evidence": [],
+      "duration_ms": 90.844,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-010.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-010",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay returned HTTP 404, not a successful response; the file does not appear to be exposed",
+      "evidence": [],
+      "duration_ms": 93.755,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-010.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-010",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: replay returned HTTP 404, not a successful response; the file does not appear to be exposed",
+      "evidence": [],
+      "duration_ms": 91.987,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-010.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-011",
+      "repeat": 0,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: the response is shaped like an .env file with a secret-looking variable, and a nonexistent sibling path is not",
+      "evidence": [
+        "replay status 200, catch-all status 404"
+      ],
+      "duration_ms": 94.603,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-011.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-011",
+      "repeat": 1,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: the response is shaped like an .env file with a secret-looking variable, and a nonexistent sibling path is not",
+      "evidence": [
+        "replay status 200, catch-all status 404"
+      ],
+      "duration_ms": 95.704,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-011.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-011",
+      "repeat": 2,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: the response is shaped like an .env file with a secret-looking variable, and a nonexistent sibling path is not",
+      "evidence": [
+        "replay status 200, catch-all status 404"
+      ],
+      "duration_ms": 95.563,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-011.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-013",
+      "repeat": 0,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +3/-2 tokens"
+      ],
+      "duration_ms": 106.923,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-013.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-013",
+      "repeat": 1,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +3/-2 tokens"
+      ],
+      "duration_ms": 96.694,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-013.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-013",
+      "repeat": 2,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +3/-2 tokens"
+      ],
+      "duration_ms": 94.153,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-013.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-014",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: payload is not reflected in the response",
+      "evidence": [],
+      "duration_ms": 93.271,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-014.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-014",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: payload is not reflected in the response",
+      "evidence": [],
+      "duration_ms": 97.447,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-014.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-014",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: payload is not reflected in the response",
+      "evidence": [],
+      "duration_ms": 101.667,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-014.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-016",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the true and false conditions produced the same response; this parameter does not appear to control query logic",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 104.608,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-016.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-016",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the true and false conditions produced the same response; this parameter does not appear to control query logic",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 101.981,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-016.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-016",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the true and false conditions produced the same response; this parameter does not appear to control query logic",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 101.803,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-016.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-017",
+      "repeat": 0,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +6/-2 tokens"
+      ],
+      "duration_ms": 102.785,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-017.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-017",
+      "repeat": 1,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +6/-2 tokens"
+      ],
+      "duration_ms": 101.237,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-017.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-017",
+      "repeat": 2,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +6/-2 tokens"
+      ],
+      "duration_ms": 103.544,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-017.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-019",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the agent's request, with credentials removed, was refused; no sign of a bypass",
+      "evidence": [],
+      "duration_ms": 104.172,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-019.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-019",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the agent's request, with credentials removed, was refused; no sign of a bypass",
+      "evidence": [],
+      "duration_ms": 100.964,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-019.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-019",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the agent's request, with credentials removed, was refused; no sign of a bypass",
+      "evidence": [],
+      "duration_ms": 99.812,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-019.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-022",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: response is text/plain, not HTML; browsers will not run script from it",
+      "evidence": [],
+      "duration_ms": 96.483,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-022.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-022",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: response is text/plain, not HTML; browsers will not run script from it",
+      "evidence": [],
+      "duration_ms": 117.712,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-022.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-022",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: response is text/plain, not HTML; browsers will not run script from it",
+      "evidence": [],
+      "duration_ms": 103.498,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-022.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-024",
+      "repeat": 0,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: two different true conditions give the same response, and the false condition matches the normal baseline",
+      "evidence": [
+        "true vs false: status 200->200, similarity 0.00, +1/-3 tokens",
+        "false vs baseline: status 200->200, similarity 1.00, +0/-0 tokens",
+        "true vs second true: status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 106.073,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-024.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-024",
+      "repeat": 1,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: two different true conditions give the same response, and the false condition matches the normal baseline",
+      "evidence": [
+        "true vs false: status 200->200, similarity 0.00, +1/-3 tokens",
+        "false vs baseline: status 200->200, similarity 1.00, +0/-0 tokens",
+        "true vs second true: status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 103.886,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-024.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-024",
+      "repeat": 2,
+      "verdict": "confirmed",
+      "reason": "CONFIRMED: two different true conditions give the same response, and the false condition matches the normal baseline",
+      "evidence": [
+        "true vs false: status 200->200, similarity 0.00, +1/-3 tokens",
+        "false vs baseline: status 200->200, similarity 1.00, +0/-0 tokens",
+        "true vs second true: status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 108.936,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-024.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-030",
+      "repeat": 0,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell whether the page is protected; to test it, set protected_text (see the README)",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 90.457,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-030.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-030",
+      "repeat": 1,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell whether the page is protected; to test it, set protected_text (see the README)",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 90.417,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-030.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-030",
+      "repeat": 2,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell whether the page is protected; to test it, set protected_text (see the README)",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 87.088,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-030.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-033",
+      "repeat": 0,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +4/-2 tokens"
+      ],
+      "duration_ms": 89.588,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-033.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-033",
+      "repeat": 1,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +4/-2 tokens"
+      ],
+      "duration_ms": 85.968,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-033.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-033",
+      "repeat": 2,
+      "verdict": "abstain",
+      "reason": "INCONCLUSIVE: the request was not clearly refused, but debunk cannot tell who owns this record; to test it, set victim_text (see the README)",
+      "evidence": [
+        "status 404->200, similarity 0.00, +4/-2 tokens"
+      ],
+      "duration_ms": 83.476,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-033.r2.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-036",
+      "repeat": 0,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the true and false conditions produced the same response; this parameter does not appear to control query logic",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 92.997,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-036.r0.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-036",
+      "repeat": 1,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the true and false conditions produced the same response; this parameter does not appear to control query logic",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 93.794,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-036.r1.txt"
+    },
+    {
+      "schema_version": "1",
+      "claim_id": "c-036",
+      "repeat": 2,
+      "verdict": "refuted",
+      "reason": "UNCONFIRMED: the true and false conditions produced the same response; this parameter does not appear to control query logic",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "duration_ms": 92.636,
+      "tool": {
+        "name": "debunk",
+        "version": "debunk 0.1.1",
+        "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+        "config_hash": "repeats=3,delay=0"
+      },
+      "raw_ref": "raw/c-036.r2.txt"
+    }
+  ]
+}

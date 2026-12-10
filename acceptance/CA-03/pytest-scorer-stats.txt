@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+hypothesis profile 'default'
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.16.0, cov-7.1.0
+collecting ... collected 35 items
+
+tests/test_scorer.py::test_frozen_datasets[labels0-finals0-cells0-1.0-1.0-0.0] PASSED [  2%]
+tests/test_scorer.py::test_frozen_datasets[labels1-finals1-cells1-0.0-0.0-0.0] PASSED [  5%]
+tests/test_scorer.py::test_frozen_datasets[labels2-finals2-cells2-0.0-0.0-1.0] PASSED [  8%]
+tests/test_scorer.py::test_frozen_datasets[labels3-finals3-cells3-None-None-None] PASSED [ 11%]
+tests/test_scorer.py::test_frozen_datasets[labels4-finals4-cells4-0.3333333333333333-0.6666666666666666-0.16666666666666666] PASSED [ 14%]
+tests/test_scorer.py::test_frozen_datasets[labels5-finals5-cells5-0.0-1.0-0.0] PASSED [ 17%]
+tests/test_scorer.py::test_frozen_datasets[labels6-finals6-cells6-0.0-0.0-1.0] PASSED [ 20%]
+tests/test_scorer.py::test_frozen_datasets[labels7-finals7-cells7-None-0.0-1.0] PASSED [ 22%]
+tests/test_scorer.py::test_frozen_datasets[labels8-finals8-cells8-0.75-None-0.0] PASSED [ 25%]
+tests/test_scorer.py::test_frozen_datasets[labels9-finals9-cells9-None-0.5-0.25] PASSED [ 28%]
+tests/test_scorer.py::test_frozen_datasets[labels10-finals10-cells10-0.0-1.0-0.3333333333333333] PASSED [ 31%]
+tests/test_scorer.py::test_frozen_datasets[labels11-finals11-cells11-1.0-None-0.0] PASSED [ 34%]
+tests/test_scorer.py::test_frozen_datasets[labels12-finals12-cells12-0.0-None-0.0] PASSED [ 37%]
+tests/test_scorer.py::test_frozen_datasets[labels13-finals13-cells13-0.25-None-0.0] PASSED [ 40%]
+tests/test_scorer.py::test_frozen_datasets[labels14-finals14-cells14-1.0-1.0-0.0] PASSED [ 42%]
+tests/test_scorer.py::test_frozen_datasets[labels15-finals15-cells15-0.5-1.0-0.0] PASSED [ 45%]
+tests/test_scorer.py::test_frozen_dataset_count PASSED                   [ 48%]
+tests/test_scorer.py::test_final_verdict_rules PASSED                    [ 51%]
+tests/test_scorer.py::test_unsupported_are_excluded_and_counted PASSED   [ 54%]
+tests/test_scorer.py::test_error_threshold_makes_run_unpublishable PASSED [ 57%]
+tests/test_scorer.py::test_breakdowns PASSED                             [ 60%]
+tests/test_scorer.py::test_properties PASSED                             [ 62%]
+tests/test_scorer.py::test_trivial_baselines_have_zero_j PASSED          [ 65%]
+tests/test_scorer.py::test_oracle_is_perfect PASSED                      [ 68%]
+tests/test_scorer.py::test_large_scoring_is_fast PASSED                  [ 71%]
+tests/test_stats.py::test_wilson_matches_spec_table[0-12-0.0-0.243] PASSED [ 74%]
+tests/test_stats.py::test_wilson_matches_spec_table[0-24-0.0-0.138] PASSED [ 77%]
+tests/test_stats.py::test_wilson_matches_spec_table[0-35-0.0-0.099] PASSED [ 80%]
+tests/test_stats.py::test_wilson_matches_spec_table[3-12-0.089-0.532] PASSED [ 82%]
+tests/test_stats.py::test_wilson_matches_spec_table[6-12-0.254-0.746] PASSED [ 85%]
+tests/test_stats.py::test_wilson_matches_spec_table[12-12-0.757-1.0] PASSED [ 88%]
+tests/test_stats.py::test_wilson_matches_spec_table[9-12-0.468-0.911] PASSED [ 91%]
+tests/test_stats.py::test_wilson_edge_cases PASSED                       [ 94%]
+tests/test_stats.py::test_wilson_contains_point_estimate PASSED          [ 97%]
+tests/test_stats.py::test_median PASSED                                  [100%]
+
+============================== 35 passed in 1.21s ==============================

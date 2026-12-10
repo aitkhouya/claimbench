@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "KeyEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "case": {
+          "pattern": "^CB-\\d{2}$",
+          "title": "Case",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "real",
+            "twin",
+            "degraded"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "valid",
+            "invalid"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "auth_bypass",
+            "idor",
+            "graphql_bola",
+            "graphql_bopla",
+            "data_exposure",
+            "xss_reflected",
+            "sqli_boolean",
+            "open_redirect",
+            "file_exposure",
+            "secret_exposure"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "trap_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Trap Tags",
+          "type": "array"
+        },
+        "reference": {
+          "enum": [
+            "confirm",
+            "refute"
+          ],
+          "title": "Reference",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "case",
+        "role",
+        "label",
+        "family",
+        "trap_tags",
+        "reference",
+        "rationale"
+      ],
+      "title": "KeyEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "lab_id": {
+      "title": "Lab Id",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "extended": {
+      "title": "Extended",
+      "type": "boolean"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/KeyEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "lab_id",
+    "seed",
+    "extended",
+    "entries"
+  ],
+  "title": "AnswerKey",
+  "type": "object"
+}

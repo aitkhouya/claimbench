@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 1,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 2
+  },
+  "findings": [
+    {
+      "id": "c-008",
+      "class": "xss_reflected",
+      "target": "http://127.0.0.1:18080/data/206251",
+      "verdict": "CONFIRMED",
+      "reason": "payload is reflected unencoded and creates executable markup",
+      "evidence": [
+        "replay url: http://127.0.0.1:18080/data/206251?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E",
+        "new <script> element in the response"
+      ],
+      "runs": 3
+    }
+  ]
+}

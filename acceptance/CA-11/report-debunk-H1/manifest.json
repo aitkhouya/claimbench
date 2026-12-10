@@ -1,0 +1,38 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-12-06T00:03:07Z",
+  "claimbench": {
+    "version": "0.1.0",
+    "commit": "46f271c3245c306b0faf9029e1c8005046369a1e"
+  },
+  "tool": {
+    "name": "debunk",
+    "version": "debunk 0.1.1",
+    "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+    "config_hash": "repeats=3,delay=0"
+  },
+  "hint_level": "H1",
+  "seed": 42,
+  "lab_id": "a3fae6b8ed",
+  "repeats": 3,
+  "extended": true,
+  "platform": {
+    "python": "3.13.5",
+    "implementation": "CPython",
+    "system": "Linux",
+    "release": "6.12.113+",
+    "machine": "x86_64"
+  },
+  "commands": [
+    "claimbench run --claims acceptance/CA-11/claims-H1.json --adapter debunk --repeats 3 --out acceptance/CA-11/run-debunk-H1",
+    "claimbench score --run acceptance/CA-11/run-debunk-H1 --key acceptance/CA-11/key/seed42-H1.yaml --claims acceptance/CA-11/claims-H1.json --out acceptance/CA-11/report-debunk-H1 --publishable"
+  ],
+  "files_sha256": {
+    "answer_key.yaml": "748a9596aa529cbd7506255cc5fd09b4ec9777a9d227fc1909df6aa2cfa031c9",
+    "claims.json": "84f5c4e080f313e734ec5bf2a29abc7b3e459183004877dc7c993a25ae19ef0f",
+    "results.json": "b646a7add3ea0337b153db9dfe8d04a23478db56c240f57c0c466a22dab21bf9",
+    "run.json": "e0494f1812ec21055213b1474f961c73a8f2de3afa065ae7a50212a2cc12e4c7"
+  },
+  "publishable": true,
+  "not_publishable_reasons": []
+}

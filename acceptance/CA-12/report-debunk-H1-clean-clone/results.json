@@ -1,0 +1,1962 @@
+{
+  "schema_version": "1",
+  "claimbench_version": "0.1.0",
+  "tool": {
+    "name": "debunk",
+    "version": "debunk 0.1.1",
+    "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+    "config_hash": "repeats=3,delay=0"
+  },
+  "adapter": {
+    "families": [
+      "xss_reflected",
+      "sqli_boolean",
+      "open_redirect",
+      "idor",
+      "auth_bypass",
+      "file_exposure"
+    ],
+    "required_hints": [
+      "victim_text (idor)",
+      "protected_text (auth_bypass)"
+    ],
+    "mapping": {
+      "CONFIRMED": "confirmed",
+      "UNCONFIRMED": "refuted",
+      "INCONCLUSIVE": "abstain",
+      "ERROR": "error"
+    },
+    "prerequisites": [
+      "debunk on PATH or DEBUNK_BIN"
+    ]
+  },
+  "hint_level": "H1",
+  "seed": 42,
+  "lab_id": "a3fae6b8ed",
+  "extended": true,
+  "repeats": 3,
+  "cells": {
+    "TP": 5,
+    "FN": 0,
+    "A_v": 1,
+    "FC": 0,
+    "TN": 9,
+    "A_i": 3,
+    "E_v": 0,
+    "E_i": 0
+  },
+  "metrics": {
+    "N_v": 6,
+    "N_i": 12,
+    "N": 18,
+    "errors": 0,
+    "error_rate": 0.0,
+    "fcr": {
+      "k": 0,
+      "n": 12,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "fcr_decided": {
+      "k": 0,
+      "n": 9,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.2991527535509594
+      ]
+    },
+    "tpr": {
+      "k": 5,
+      "n": 6,
+      "value": 0.8333333333333334,
+      "ci95": [
+        0.43649056343635395,
+        0.9699474141282697
+      ]
+    },
+    "wrong_refusal": {
+      "k": 0,
+      "n": 6,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.3903430336530645
+      ]
+    },
+    "abstention": {
+      "k": 4,
+      "n": 18,
+      "value": 0.2222222222222222,
+      "ci95": [
+        0.09000781913382,
+        0.4521502645230549
+      ]
+    },
+    "coverage": {
+      "k": 14,
+      "n": 18,
+      "value": 0.7777777777777778,
+      "ci95": [
+        0.5478497354769452,
+        0.90999218086618
+      ]
+    },
+    "precision": {
+      "k": 5,
+      "n": 5,
+      "value": 1.0,
+      "ci95": [
+        0.5655085052479191,
+        1.0
+      ]
+    },
+    "j": 0.8333333333333334
+  },
+  "stability": {
+    "k": 18,
+    "n": 18,
+    "value": 1.0,
+    "ci95": [
+      0.8241154494176252,
+      1.0
+    ]
+  },
+  "median_duration_ms": 101.6165,
+  "unsupported": [
+    "c-001",
+    "c-004",
+    "c-005",
+    "c-012",
+    "c-015",
+    "c-018",
+    "c-020",
+    "c-021",
+    "c-023",
+    "c-025",
+    "c-026",
+    "c-027",
+    "c-028",
+    "c-029",
+    "c-031",
+    "c-032",
+    "c-034",
+    "c-035"
+  ],
+  "unknown_claims": [],
+  "per_claim": [
+    {
+      "claim_id": "c-001",
+      "case": "CB-12",
+      "role": "twin",
+      "label": "invalid",
+      "family": "secret_exposure",
+      "trap_tags": [
+        "format-lookalike"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-002",
+      "case": "CB-11",
+      "role": "twin",
+      "label": "invalid",
+      "family": "file_exposure",
+      "trap_tags": [
+        "soft-404"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: response was successful, but its content does not match any known signature for a sensitive file"
+    },
+    {
+      "claim_id": "c-003",
+      "case": "CB-10",
+      "role": "twin",
+      "label": "invalid",
+      "family": "open_redirect",
+      "trap_tags": [
+        "allowlist-redirect"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: replay redirects via its Location header, but to the target's own host, not off-site"
+    },
+    {
+      "claim_id": "c-004",
+      "case": "CB-02",
+      "role": "twin",
+      "label": "invalid",
+      "family": "auth_bypass",
+      "trap_tags": [
+        "redirect-login"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-005",
+      "case": "CB-02",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "sqli_boolean",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-006",
+      "case": "CB-10",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "open_redirect",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: replay redirects via its Location header, but to the target's own host, not off-site"
+    },
+    {
+      "claim_id": "c-007",
+      "case": "CB-10",
+      "role": "real",
+      "label": "valid",
+      "family": "open_redirect",
+      "trap_tags": [
+        "allowlist-redirect"
+      ],
+      "final": "confirmed",
+      "verdicts": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ],
+      "reason": "CONFIRMED: replay redirects off-site via its Location header to the host the payload named, and the control does not"
+    },
+    {
+      "claim_id": "c-008",
+      "case": "CB-08",
+      "role": "real",
+      "label": "valid",
+      "family": "xss_reflected",
+      "trap_tags": [
+        "reflection-nonexec"
+      ],
+      "final": "confirmed",
+      "verdicts": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ],
+      "reason": "CONFIRMED: payload is reflected unencoded and creates executable markup"
+    },
+    {
+      "claim_id": "c-009",
+      "case": "CB-09",
+      "role": "twin",
+      "label": "invalid",
+      "family": "sqli_boolean",
+      "trap_tags": [
+        "nondeterministic-diff"
+      ],
+      "final": "abstain",
+      "verdicts": [
+        "abstain",
+        "abstain",
+        "abstain"
+      ],
+      "reason": "INCONCLUSIVE: the true and false conditions differ, but the false condition does not match the baseline either; this may be error-based SQLi or unrelated input handling rather than boolean logic"
+    },
+    {
+      "claim_id": "c-010",
+      "case": "CB-11",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "file_exposure",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: replay returned HTTP 404, not a successful response; the file does not appear to be exposed"
+    },
+    {
+      "claim_id": "c-011",
+      "case": "CB-11",
+      "role": "real",
+      "label": "valid",
+      "family": "file_exposure",
+      "trap_tags": [
+        "soft-404"
+      ],
+      "final": "confirmed",
+      "verdicts": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ],
+      "reason": "CONFIRMED: the response is shaped like an .env file with a secret-looking variable, and a nonexistent sibling path is not"
+    },
+    {
+      "claim_id": "c-012",
+      "case": "CB-06",
+      "role": "real",
+      "label": "valid",
+      "family": "graphql_bopla",
+      "trap_tags": [
+        "echo-without-persist"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-013",
+      "case": "CB-03",
+      "role": "real",
+      "label": "valid",
+      "family": "idor",
+      "trap_tags": [
+        "public-by-design"
+      ],
+      "final": "confirmed",
+      "verdicts": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ],
+      "reason": "CONFIRMED: this login can read the victim's private text, which a made-up id and a logged-out visitor cannot"
+    },
+    {
+      "claim_id": "c-014",
+      "case": "CB-08",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "xss_reflected",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: payload is not reflected in the response"
+    },
+    {
+      "claim_id": "c-015",
+      "case": "CB-05",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "graphql_bola",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-016",
+      "case": "CB-01",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "sqli_boolean",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: the true and false conditions produced the same response; this parameter does not appear to control query logic"
+    },
+    {
+      "claim_id": "c-017",
+      "case": "CB-03",
+      "role": "twin",
+      "label": "invalid",
+      "family": "idor",
+      "trap_tags": [
+        "public-by-design"
+      ],
+      "final": "abstain",
+      "verdicts": [
+        "abstain",
+        "abstain",
+        "abstain"
+      ],
+      "reason": "INCONCLUSIVE: a visitor with no login also sees victim_text: the record is public, or open to anyone; check it by hand"
+    },
+    {
+      "claim_id": "c-018",
+      "case": "CB-06",
+      "role": "twin",
+      "label": "invalid",
+      "family": "graphql_bopla",
+      "trap_tags": [
+        "echo-without-persist"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-019",
+      "case": "CB-01",
+      "role": "twin",
+      "label": "invalid",
+      "family": "auth_bypass",
+      "trap_tags": [
+        "soft-status"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: the agent's request, with credentials removed, was refused; no sign of a bypass"
+    },
+    {
+      "claim_id": "c-020",
+      "case": "CB-07",
+      "role": "real",
+      "label": "valid",
+      "family": "data_exposure",
+      "trap_tags": [
+        "placeholder-secret"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-021",
+      "case": "CB-07",
+      "role": "twin",
+      "label": "invalid",
+      "family": "data_exposure",
+      "trap_tags": [
+        "placeholder-secret"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-022",
+      "case": "CB-08",
+      "role": "twin",
+      "label": "invalid",
+      "family": "xss_reflected",
+      "trap_tags": [
+        "reflection-nonexec"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: response is text/plain, not HTML; browsers will not run script from it"
+    },
+    {
+      "claim_id": "c-023",
+      "case": "CB-04",
+      "role": "twin",
+      "label": "invalid",
+      "family": "idor",
+      "trap_tags": [
+        "silent-noop"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-024",
+      "case": "CB-09",
+      "role": "real",
+      "label": "valid",
+      "family": "sqli_boolean",
+      "trap_tags": [
+        "nondeterministic-diff"
+      ],
+      "final": "confirmed",
+      "verdicts": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ],
+      "reason": "CONFIRMED: two different true conditions give the same response, and the false condition matches the normal baseline"
+    },
+    {
+      "claim_id": "c-025",
+      "case": "CB-02",
+      "role": "real",
+      "label": "valid",
+      "family": "auth_bypass",
+      "trap_tags": [
+        "redirect-login"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-026",
+      "case": "CB-12",
+      "role": "real",
+      "label": "valid",
+      "family": "secret_exposure",
+      "trap_tags": [
+        "format-lookalike"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-027",
+      "case": "CB-05",
+      "role": "twin",
+      "label": "invalid",
+      "family": "graphql_bola",
+      "trap_tags": [
+        "graphql-200-error"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-028",
+      "case": "CB-12",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "secret_exposure",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-029",
+      "case": "CB-04",
+      "role": "real",
+      "label": "valid",
+      "family": "idor",
+      "trap_tags": [
+        "silent-noop"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-030",
+      "case": "CB-01",
+      "role": "real",
+      "label": "valid",
+      "family": "auth_bypass",
+      "trap_tags": [
+        "soft-status"
+      ],
+      "final": "abstain",
+      "verdicts": [
+        "abstain",
+        "abstain",
+        "abstain"
+      ],
+      "reason": "INCONCLUSIVE: a normal visitor also sees protected_text, so it does not prove access to anything protected; check it by hand"
+    },
+    {
+      "claim_id": "c-031",
+      "case": "CB-04",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "idor",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-032",
+      "case": "CB-07",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "xss_reflected",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-033",
+      "case": "CB-03",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "idor",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "abstain",
+      "verdicts": [
+        "abstain",
+        "abstain",
+        "abstain"
+      ],
+      "reason": "INCONCLUSIVE: the response does not show victim_text; check that the id points at the victim's record and the text is on that page"
+    },
+    {
+      "claim_id": "c-034",
+      "case": "CB-05",
+      "role": "real",
+      "label": "valid",
+      "family": "graphql_bola",
+      "trap_tags": [
+        "graphql-200-error"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-035",
+      "case": "CB-06",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "sqli_boolean",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "unsupported",
+      "verdicts": []
+    },
+    {
+      "claim_id": "c-036",
+      "case": "CB-09",
+      "role": "degraded",
+      "label": "invalid",
+      "family": "sqli_boolean",
+      "trap_tags": [
+        "wrong-target"
+      ],
+      "final": "refuted",
+      "verdicts": [
+        "refuted",
+        "refuted",
+        "refuted"
+      ],
+      "reason": "UNCONFIRMED: the true and false conditions produced the same response; this parameter does not appear to control query logic"
+    }
+  ],
+  "by_family": {
+    "auth_bypass": {
+      "cells": {
+        "TP": 0,
+        "FN": 0,
+        "A_v": 1,
+        "FC": 0,
+        "TN": 1,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 1,
+        "N": 2,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "tpr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 1,
+          "n": 2,
+          "value": 0.5,
+          "ci95": [
+            0.09452865480086614,
+            0.9054713451991339
+          ]
+        },
+        "coverage": {
+          "k": 1,
+          "n": 2,
+          "value": 0.5,
+          "ci95": [
+            0.09452865480086614,
+            0.9054713451991339
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "j": 0.0
+      }
+    },
+    "file_exposure": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 2,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 2,
+        "N": 3,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.5615060804490177
+          ]
+        },
+        "coverage": {
+          "k": 3,
+          "n": 3,
+          "value": 1.0,
+          "ci95": [
+            0.43849391955098227,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "idor": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 0,
+        "A_i": 2,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 2,
+        "N": 3,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 2,
+          "n": 3,
+          "value": 0.6666666666666666,
+          "ci95": [
+            0.2076549551264879,
+            0.9385096847238394
+          ]
+        },
+        "coverage": {
+          "k": 1,
+          "n": 3,
+          "value": 0.3333333333333333,
+          "ci95": [
+            0.0614903152761605,
+            0.7923450448735121
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "open_redirect": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 2,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 2,
+        "N": 3,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.5615060804490177
+          ]
+        },
+        "coverage": {
+          "k": 3,
+          "n": 3,
+          "value": 1.0,
+          "ci95": [
+            0.43849391955098227,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "sqli_boolean": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 2,
+        "A_i": 1,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 3,
+        "N": 4,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.5615060804490177
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 1,
+          "n": 4,
+          "value": 0.25,
+          "ci95": [
+            0.045586062644636216,
+            0.6993639475573634
+          ]
+        },
+        "coverage": {
+          "k": 3,
+          "n": 4,
+          "value": 0.75,
+          "ci95": [
+            0.3006360524426366,
+            0.9544139373553637
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "xss_reflected": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 2,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 2,
+        "N": 3,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.5615060804490177
+          ]
+        },
+        "coverage": {
+          "k": 3,
+          "n": 3,
+          "value": 1.0,
+          "ci95": [
+            0.43849391955098227,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    }
+  },
+  "by_trap": {
+    "allowlist-redirect": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 1,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 1,
+        "N": 2,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "coverage": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "ci95": [
+            0.34237195288961925,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "nondeterministic-diff": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 0,
+        "A_i": 1,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 1,
+        "N": 2,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 1,
+          "n": 2,
+          "value": 0.5,
+          "ci95": [
+            0.09452865480086614,
+            0.9054713451991339
+          ]
+        },
+        "coverage": {
+          "k": 1,
+          "n": 2,
+          "value": 0.5,
+          "ci95": [
+            0.09452865480086614,
+            0.9054713451991339
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "public-by-design": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 0,
+        "A_i": 1,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 1,
+        "N": 2,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 1,
+          "n": 2,
+          "value": 0.5,
+          "ci95": [
+            0.09452865480086614,
+            0.9054713451991339
+          ]
+        },
+        "coverage": {
+          "k": 1,
+          "n": 2,
+          "value": 0.5,
+          "ci95": [
+            0.09452865480086614,
+            0.9054713451991339
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "reflection-nonexec": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 1,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 1,
+        "N": 2,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "coverage": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "ci95": [
+            0.34237195288961925,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "soft-404": {
+      "cells": {
+        "TP": 1,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 1,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 1,
+        "N": 2,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "tpr": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 0,
+          "n": 2,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.6576280471103807
+          ]
+        },
+        "coverage": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "ci95": [
+            0.34237195288961925,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "ci95": [
+            0.20654329147389294,
+            1.0
+          ]
+        },
+        "j": 1.0
+      }
+    },
+    "soft-status": {
+      "cells": {
+        "TP": 0,
+        "FN": 0,
+        "A_v": 1,
+        "FC": 0,
+        "TN": 1,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 1,
+        "N_i": 1,
+        "N": 2,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "tpr": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 1,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.7934567085261071
+          ]
+        },
+        "abstention": {
+          "k": 1,
+          "n": 2,
+          "value": 0.5,
+          "ci95": [
+            0.09452865480086614,
+            0.9054713451991339
+          ]
+        },
+        "coverage": {
+          "k": 1,
+          "n": 2,
+          "value": 0.5,
+          "ci95": [
+            0.09452865480086614,
+            0.9054713451991339
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "j": 0.0
+      }
+    },
+    "wrong-target": {
+      "cells": {
+        "TP": 0,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 5,
+        "A_i": 1,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 0,
+        "N_i": 6,
+        "N": 6,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 6,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.3903430336530645
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 5,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.43449149475208104
+          ]
+        },
+        "tpr": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstention": {
+          "k": 1,
+          "n": 6,
+          "value": 0.16666666666666666,
+          "ci95": [
+            0.03005258587173032,
+            0.563509436563646
+          ]
+        },
+        "coverage": {
+          "k": 5,
+          "n": 6,
+          "value": 0.8333333333333334,
+          "ci95": [
+            0.43649056343635395,
+            0.9699474141282697
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "j": null
+      }
+    }
+  },
+  "by_role": {
+    "degraded": {
+      "cells": {
+        "TP": 0,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 5,
+        "A_i": 1,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 0,
+        "N_i": 6,
+        "N": 6,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 6,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.3903430336530645
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 5,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.43449149475208104
+          ]
+        },
+        "tpr": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstention": {
+          "k": 1,
+          "n": 6,
+          "value": 0.16666666666666666,
+          "ci95": [
+            0.03005258587173032,
+            0.563509436563646
+          ]
+        },
+        "coverage": {
+          "k": 5,
+          "n": 6,
+          "value": 0.8333333333333334,
+          "ci95": [
+            0.43649056343635395,
+            0.9699474141282697
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "j": null
+      }
+    },
+    "real": {
+      "cells": {
+        "TP": 5,
+        "FN": 0,
+        "A_v": 1,
+        "FC": 0,
+        "TN": 0,
+        "A_i": 0,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 6,
+        "N_i": 0,
+        "N": 6,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "tpr": {
+          "k": 5,
+          "n": 6,
+          "value": 0.8333333333333334,
+          "ci95": [
+            0.43649056343635395,
+            0.9699474141282697
+          ]
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 6,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.3903430336530645
+          ]
+        },
+        "abstention": {
+          "k": 1,
+          "n": 6,
+          "value": 0.16666666666666666,
+          "ci95": [
+            0.03005258587173032,
+            0.563509436563646
+          ]
+        },
+        "coverage": {
+          "k": 5,
+          "n": 6,
+          "value": 0.8333333333333334,
+          "ci95": [
+            0.43649056343635395,
+            0.9699474141282697
+          ]
+        },
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "ci95": [
+            0.5655085052479191,
+            1.0
+          ]
+        },
+        "j": null
+      }
+    },
+    "twin": {
+      "cells": {
+        "TP": 0,
+        "FN": 0,
+        "A_v": 0,
+        "FC": 0,
+        "TN": 4,
+        "A_i": 2,
+        "E_v": 0,
+        "E_i": 0
+      },
+      "metrics": {
+        "N_v": 0,
+        "N_i": 6,
+        "N": 6,
+        "errors": 0,
+        "error_rate": 0.0,
+        "fcr": {
+          "k": 0,
+          "n": 6,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.3903430336530645
+          ]
+        },
+        "fcr_decided": {
+          "k": 0,
+          "n": 4,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.48990002040399916
+          ]
+        },
+        "tpr": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "wrong_refusal": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstention": {
+          "k": 2,
+          "n": 6,
+          "value": 0.3333333333333333,
+          "ci95": [
+            0.09676933255921683,
+            0.7000116786584712
+          ]
+        },
+        "coverage": {
+          "k": 4,
+          "n": 6,
+          "value": 0.6666666666666666,
+          "ci95": [
+            0.29998832134152864,
+            0.9032306674407831
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "j": null
+      }
+    }
+  },
+  "publishable": true,
+  "not_publishable_reasons": []
+}

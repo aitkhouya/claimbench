@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "claimbench",
+          "version": "0.1.0",
+          "rules": []
+        }
+      },
+      "automationDetails": {
+        "id": "claimbench/debunk/H0/seed-42"
+      },
+      "results": [],
+      "properties": {
+        "verifier": {
+          "name": "debunk",
+          "version": "debunk 0.1.1",
+          "commit": "479567219b763c30ad539ab0fcb8cc3f80db2364",
+          "config_hash": "repeats=3,delay=0"
+        },
+        "fcr": {
+          "k": 0,
+          "n": 12,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2425007574992425
+          ]
+        }
+      }
+    }
+  ]
+}

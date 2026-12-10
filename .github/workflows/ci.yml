@@ -1,0 +1,66 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint and types
+        run: |
+          ruff check .
+          ruff format --check .
+          mypy
+      - name: Schemas are up to date
+        run: |
+          claimbench schema --out /tmp/schemas
+          diff -r schemas /tmp/schemas
+      - name: Tests (no network beyond 127.0.0.1)
+        run: pytest -m "not docker" --cov=claimbench --cov-report=term --cov-fail-under=80
+      - name: Lab selftest on 20 seeds
+        run: claimbench selftest --seeds 20
+      - name: Baseline scorecard
+        run: claimbench bench --seed 42 --extended --out bench-out
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.12'
+        with:
+          name: baseline-scorecard
+          path: bench-out/
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - name: Compose lab, hardening and isolation tests
+        run: pytest -m docker -v
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

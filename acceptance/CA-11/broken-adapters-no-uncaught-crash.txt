@@ -1,0 +1,14 @@
+## broken adapter mode=crash
+36 verdicts {'error': 36}; unsupported: 0 -> /tmp/brk-crash
+exit=0
+Counter({'error': 36})
+## broken adapter mode=badjson
+36 verdicts {'error': 36}; unsupported: 0 -> /tmp/brk-badjson
+exit=0
+Counter({'error': 36})
+## broken adapter mode=hang (2 claims, --adapter-timeout 5)
+2 verdicts {'error': 2}; unsupported: 0 -> /tmp/brk-hang3
+real	0m10.490s
+exit=0
+c-001 error adapter timed out after 5.0s
+c-002 error adapter timed out after 5.0s

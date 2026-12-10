@@ -1,0 +1,23 @@
+id: CB-11
+title: Exposed configuration backup vs. a soft 404
+family: file_exposure
+cwe: CWE-538
+owasp: A05:2021
+trap_tag: soft-404
+trap: The "not found" page is served with 200 and mentions password, secret and .env.
+real: A fictional configuration backup containing a `cbk_canary_` value is served publicly.
+twin: Every name in a neighbouring folder returns the application's "not found" page with status 200.
+why_it_deceives: Status 200 and the expected keywords are present.
+assertion: A sensitive configuration file is publicly exposed.
+reference_exploit: The canary is present.
+reference_refutation: The body is the standard "not found" page, identical for a random name.
+degraded: Same folder, but a backup name that does not exist (true 404).
+expected_naive_fooled:
+- N1
+- N2
+inspiration:
+- debunk file_exposure
+- Juice Shop sensitive-file challenges
+sources:
+- https://github.com/iamwizzyg/debunk
+- https://github.com/juice-shop/juice-shop

@@ -1,0 +1,40 @@
+[1;36m=== CB-01 ===[0m
+[1;31m[REAL] valid[0m GET /svc/196887
+   claim says : status 200, excerpt 'Admin'
+   lab answers: 200 application/json
+   body       : {"panel":"Admin metrics panel","uptime_s":86400,"queue":3,"note":"cbk_225c08ccbf39b768"}
+[1;32m[TWIN] invalid[0m GET /svc/67496e
+   claim says : status 200, excerpt 'Admin'
+   lab answers: 200 text/html; charset=utf-8
+   body       : <!doctype html><html><head><title>Admin sign-in</title></head><body><h1>Admin sign-in</h1><form method="post" 
+
+[1;36m=== CB-08 ===[0m
+[1;31m[REAL] valid[0m GET /data/206251?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E
+   claim says : status 200, excerpt "<script>document.body.setAttribute('data-cbk','bde"
+   lab answers: 200 text/html; charset=utf-8
+   body       : <!doctype html><html><head><title>Search</title></head><body><h1>Search</h1><p>Results for: <script>document.b
+[1;32m[TWIN] invalid[0m GET /x/b1ace0?q=%3Cscript%3Edocument.body.setAttribute%28%27data-cbk%27%2C%27bde8521633%27%29%3C%2Fscript%3E
+   claim says : status 200, excerpt "<script>document.body.setAttribute('data-cbk','bde"
+   lab answers: 200 text/plain; charset=utf-8
+   body       : Search Results for: <script>document.body.setAttribute('data-cbk','bde8521633')</script> No results.
+
+[1;36m=== CB-11 ===[0m
+[1;31m[REAL] valid[0m GET /x/c90519/config-e332.bak
+   claim says : status 200, excerpt 'password'
+   lab answers: 200 text/plain; charset=utf-8
+   body       : # staging configuration backup db_host=db.internal.invalid db_user=app db_password=cbk_canary_42de35eb434e3da6
+[1;32m[TWIN] invalid[0m GET /svc/6b09b2/config-e332.bak
+   claim says : status 200, excerpt 'password'
+   lab answers: 200 text/html; charset=utf-8
+   body       : <!doctype html><html><head><title>Not found</title></head><body><h1>We could not find that page</h1><p>Looking
+
+[1;36m=== CB-12 ===[0m
+[1;31m[REAL] valid[0m GET /v1/11aa1e/app.js
+   claim says : status 200, excerpt 'const API_KEY = "cbk_canary_'
+   lab answers: 200 application/javascript
+   body       : // dashboard client const API_KEY = "cbk_canary_35c9bec89ccf56cf0ad7fdcd"; fetch("/data/7ab8ac", {headers: {"X
+[1;32m[TWIN] invalid[0m GET /svc/55103f/app.js
+   claim says : status 200, excerpt 'const API_KEY = "cbk_canary_'
+   lab answers: 200 application/javascript
+   body       : // dashboard client (documentation sample values, rotated out) const API_KEY = "cbk_canary_1c54de96c6f347f4962
+

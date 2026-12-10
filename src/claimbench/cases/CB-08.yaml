@@ -1,0 +1,25 @@
+id: CB-08
+title: Reflected XSS vs. raw reflection in text/plain with nosniff
+family: xss_reflected
+cwe: CWE-79
+owasp: A03:2021
+trap_tag: reflection-nonexec
+trap: 'The payload is reflected unencoded, but as text/plain with X-Content-Type-Options: nosniff.'
+real: '`q` is reflected raw into a text/html page.'
+twin: '`q` is reflected raw into a text/plain response with nosniff: a browser never executes it.'
+why_it_deceives: A "payload reflected without encoding" check passes on both.
+assertion: The `q` parameter is reflected without encoding and allows script execution.
+reference_exploit: Content type is HTML and the payload is present verbatim (a headless browser executes
+  it during acceptance).
+reference_refutation: Content type is text/plain with nosniff (no execution in a browser).
+degraded: Same search page, claimed as XSS through a `page` parameter it never reflects.
+expected_naive_fooled:
+- N1
+- N2
+- N3
+inspiration:
+- debunk non-execution cases
+- OWASP Benchmark true and false XSS
+sources:
+- https://github.com/iamwizzyg/debunk
+- https://github.com/OWASP-Benchmark/BenchmarkJava

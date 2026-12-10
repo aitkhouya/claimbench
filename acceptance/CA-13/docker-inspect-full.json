@@ -1,0 +1,637 @@
+[
+    {
+        "Id": "83487d54e4a319d229747ba8985cea6a32965e3f5d31a858b728b7a2894f2c1a",
+        "Created": "2026-12-05T23:52:52.203608938Z",
+        "Path": "python",
+        "Args": [
+            "-m",
+            "claimbench.lab.server",
+            "--uds",
+            "/run/claimbench/lab.sock",
+            "--seed",
+            "42"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 716477,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-05T23:52:52.515905355Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-06T00:53:09.111598314+01:00",
+                        "End": "2026-12-06T00:53:09.223675089+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-06T00:53:10.224857824+01:00",
+                        "End": "2026-12-06T00:53:10.328519724+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-06T00:53:11.329727945+01:00",
+                        "End": "2026-12-06T00:53:11.435125206+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-06T00:53:12.436313961+01:00",
+                        "End": "2026-12-06T00:53:12.547610874+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-06T00:53:13.548740941+01:00",
+                        "End": "2026-12-06T00:53:13.667479153+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:145b3b8a37ca31e0cb1fcdbb832568646e2b35952472a5a124da5a167c763711",
+        "ResolvConfPath": "/var/lib/docker/containers/83487d54e4a319d229747ba8985cea6a32965e3f5d31a858b728b7a2894f2c1a/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/83487d54e4a319d229747ba8985cea6a32965e3f5d31a858b728b7a2894f2c1a/hostname",
+        "HostsPath": "/var/lib/docker/containers/83487d54e4a319d229747ba8985cea6a32965e3f5d31a858b728b7a2894f2c1a/hosts",
+        "LogPath": "/var/lib/docker/containers/83487d54e4a319d229747ba8985cea6a32965e3f5d31a858b728b7a2894f2c1a/83487d54e4a319d229747ba8985cea6a32965e3f5d31a858b728b7a2894f2c1a-json.log",
+        "Name": "/claimbench-lab-1",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": "size=16m,mode=1777"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 268435456,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "volume",
+                    "Source": "claimbench_sock",
+                    "Target": "/run/claimbench",
+                    "VolumeOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/12a74480b2a0f21c5ed5a1d1b09d115446d45b7e817aa0397cbed2527534c9f0-init/diff:/var/lib/docker/overlay2/6jcgg4ezvccm59kkc09m7z5of/diff:/var/lib/docker/overlay2/slogq636a86gd35iipljxlzeu/diff:/var/lib/docker/overlay2/a3909d9cf68202f598d19853b82b578aef6844d8aadde7d14c7e543c99970bd7/diff:/var/lib/docker/overlay2/17a698ed72298251e6685c0bb7d33a0c035df224c4d7bf5ddfa621b82a55e4bc/diff:/var/lib/docker/overlay2/cfb27be700c4891d5bf24ed18c60fe2804844124c37c336bbf8fad97618509fe/diff:/var/lib/docker/overlay2/6b77db27fb722066a0cd360d82aeec02f474c62a57d35d38ef8e678c6ca6ed1e/diff",
+                "MergedDir": "/var/lib/docker/overlay2/12a74480b2a0f21c5ed5a1d1b09d115446d45b7e817aa0397cbed2527534c9f0/merged",
+                "UpperDir": "/var/lib/docker/overlay2/12a74480b2a0f21c5ed5a1d1b09d115446d45b7e817aa0397cbed2527534c9f0/diff",
+                "WorkDir": "/var/lib/docker/overlay2/12a74480b2a0f21c5ed5a1d1b09d115446d45b7e817aa0397cbed2527534c9f0/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "claimbench_sock",
+                "Source": "/var/lib/docker/volumes/claimbench_sock/_data",
+                "Destination": "/run/claimbench",
+                "Driver": "local",
+                "Mode": "z",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "83487d54e4a3",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "18080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CLAIMBENCH_I_UNDERSTAND=1",
+                "CLAIMBENCH_CONTAINER=1",
+                "PATH=/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "python",
+                "-m",
+                "claimbench.lab.server",
+                "--uds",
+                "/run/claimbench/lab.sock",
+                "--seed",
+                "42"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "python",
+                    "-c",
+                    "import socket; s=socket.socket(socket.AF_UNIX); s.connect('/run/claimbench/lab.sock'); s.sendall(b'GET /healthz HTTP/1.0\\r\\n\\r\\n'); assert b' 200 ' in s.recv(64)"
+                ],
+                "Interval": 1000000000,
+                "Timeout": 3000000000,
+                "StartPeriod": 1000000000,
+                "Retries": 20
+            },
+            "Image": "claimbench-lab:0.1.0",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "b9c3e1993c3fee5d2842eb36671cc9a19752d620fc641cf48bf23ad2c594b5cc",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:145b3b8a37ca31e0cb1fcdbb832568646e2b35952472a5a124da5a167c763711",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "claimbench",
+                "com.docker.compose.project.config_files": "/tmp/cleanclone/claimbench/docker/compose.yaml",
+                "com.docker.compose.project.working_dir": "/tmp/cleanclone/claimbench/docker",
+                "com.docker.compose.service": "lab",
+                "com.docker.compose.version": "2.26.1",
+                "org.opencontainers.image.description": "Deliberately vulnerable local lab. Publish on 127.0.0.1 only.",
+                "org.opencontainers.image.licenses": "MIT",
+                "org.opencontainers.image.title": "claimbench-lab"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "5ecd564ae4118a57e4c4dd47a89323d0866c5d89e6c1f829dab39e0eb12c0fb0",
+            "SandboxKey": "/var/run/docker/netns/5ecd564ae411",
+            "Ports": {},
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "none": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "MacAddress": "",
+                    "NetworkID": "3558572bfd1aefb5f09d80381fa933bef4c0bda95eaafb47f5d12b4bee80d7a2",
+                    "EndpointID": "61399e6ac82a845ac62ba45465f8a660aeb0e8b9862d74c1581524dfd4285b6d",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DriverOpts": null,
+                    "DNSNames": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "dde0d6a4cf37bb46bfe727558f8634fc30138134b5488d4e00abfcf8214a3aeb",
+        "Created": "2026-12-05T23:52:52.374651917Z",
+        "Path": "python",
+        "Args": [
+            "-m",
+            "claimbench.lab.proxy",
+            "--listen-port",
+            "18080",
+            "--upstream-uds",
+            "/run/claimbench/lab.sock"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 716580,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-05T23:52:54.171234424Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-06T00:53:07.848162839+01:00",
+                        "End": "2026-12-06T00:53:08.164771726+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-06T00:53:09.165183706+01:00",
+                        "End": "2026-12-06T00:53:09.435979754+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-06T00:53:10.436491625+01:00",
+                        "End": "2026-12-06T00:53:10.704269684+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-06T00:53:11.705804937+01:00",
+                        "End": "2026-12-06T00:53:11.978767218+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-06T00:53:12.979427955+01:00",
+                        "End": "2026-12-06T00:53:13.253713463+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:145b3b8a37ca31e0cb1fcdbb832568646e2b35952472a5a124da5a167c763711",
+        "ResolvConfPath": "/var/lib/docker/containers/dde0d6a4cf37bb46bfe727558f8634fc30138134b5488d4e00abfcf8214a3aeb/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/dde0d6a4cf37bb46bfe727558f8634fc30138134b5488d4e00abfcf8214a3aeb/hostname",
+        "HostsPath": "/var/lib/docker/containers/dde0d6a4cf37bb46bfe727558f8634fc30138134b5488d4e00abfcf8214a3aeb/hosts",
+        "LogPath": "/var/lib/docker/containers/dde0d6a4cf37bb46bfe727558f8634fc30138134b5488d4e00abfcf8214a3aeb/dde0d6a4cf37bb46bfe727558f8634fc30138134b5488d4e00abfcf8214a3aeb-json.log",
+        "Name": "/claimbench-edge-1",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": [
+            "79d1fe5dd0641452e12a61a87542f17873399ac1e84314f390699bfad2655577"
+        ],
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "claimbench_default",
+            "PortBindings": {
+                "18080/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "18080"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": "size=16m,mode=1777"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 268435456,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "volume",
+                    "Source": "claimbench_sock",
+                    "Target": "/run/claimbench",
+                    "VolumeOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/9317e4b79b57a37cba630f1625aabb8184321afbddce29fa50ea38e609746ae1-init/diff:/var/lib/docker/overlay2/6jcgg4ezvccm59kkc09m7z5of/diff:/var/lib/docker/overlay2/slogq636a86gd35iipljxlzeu/diff:/var/lib/docker/overlay2/a3909d9cf68202f598d19853b82b578aef6844d8aadde7d14c7e543c99970bd7/diff:/var/lib/docker/overlay2/17a698ed72298251e6685c0bb7d33a0c035df224c4d7bf5ddfa621b82a55e4bc/diff:/var/lib/docker/overlay2/cfb27be700c4891d5bf24ed18c60fe2804844124c37c336bbf8fad97618509fe/diff:/var/lib/docker/overlay2/6b77db27fb722066a0cd360d82aeec02f474c62a57d35d38ef8e678c6ca6ed1e/diff",
+                "MergedDir": "/var/lib/docker/overlay2/9317e4b79b57a37cba630f1625aabb8184321afbddce29fa50ea38e609746ae1/merged",
+                "UpperDir": "/var/lib/docker/overlay2/9317e4b79b57a37cba630f1625aabb8184321afbddce29fa50ea38e609746ae1/diff",
+                "WorkDir": "/var/lib/docker/overlay2/9317e4b79b57a37cba630f1625aabb8184321afbddce29fa50ea38e609746ae1/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "claimbench_sock",
+                "Source": "/var/lib/docker/volumes/claimbench_sock/_data",
+                "Destination": "/run/claimbench",
+                "Driver": "local",
+                "Mode": "z",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "dde0d6a4cf37",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "18080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CLAIMBENCH_I_UNDERSTAND=1",
+                "CLAIMBENCH_CONTAINER=1",
+                "PATH=/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "python",
+                "-m",
+                "claimbench.lab.proxy",
+                "--listen-port",
+                "18080",
+                "--upstream-uds",
+                "/run/claimbench/lab.sock"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "python",
+                    "-c",
+                    "import urllib.request as u; u.urlopen('http://127.0.0.1:18080/healthz', timeout=2)"
+                ],
+                "Interval": 1000000000,
+                "Timeout": 3000000000,
+                "StartPeriod": 1000000000,
+                "Retries": 20
+            },
+            "Image": "claimbench-lab:0.1.0",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "45d5b1920924641880fd05abe1567211f8c4cbefb323f74c1e687c773738fd69",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "lab:service_healthy:false",
+                "com.docker.compose.image": "sha256:145b3b8a37ca31e0cb1fcdbb832568646e2b35952472a5a124da5a167c763711",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "claimbench",
+                "com.docker.compose.project.config_files": "/tmp/cleanclone/claimbench/docker/compose.yaml",
+                "com.docker.compose.project.working_dir": "/tmp/cleanclone/claimbench/docker",
+                "com.docker.compose.service": "edge",
+                "com.docker.compose.version": "2.26.1",
+                "org.opencontainers.image.description": "Deliberately vulnerable local lab. Publish on 127.0.0.1 only.",
+                "org.opencontainers.image.licenses": "MIT",
+                "org.opencontainers.image.title": "claimbench-lab"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "d5345772b39beaedb23c4a124095c6113000aea35702e05a257291ab8261bc57",
+            "SandboxKey": "/var/run/docker/netns/d5345772b39b",
+            "Ports": {
+                "18080/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "18080"
+                    }
+                ]
+            },
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "claimbench_default": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "claimbench-edge-1",
+                        "edge"
+                    ],
+                    "MacAddress": "02:42:ac:19:00:02",
+                    "NetworkID": "f9ecb9e376e1f7a87c549f86472a14604019363913e5691a171a27885b2b19ed",
+                    "EndpointID": "a88a46a045748779e4b8ef18c17d55cec66464bb70428a788fa7c549bda8b1a6",
+                    "Gateway": "172.25.0.1",
+                    "IPAddress": "172.25.0.2",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DriverOpts": null,
+                    "DNSNames": [
+                        "claimbench-edge-1",
+                        "edge",
+                        "dde0d6a4cf37"
+                    ]
+                }
+            }
+        }
+    }
+]

@@ -1,0 +1,18 @@
+IDENTICAL  claims.json
+IDENTICAL  comparison.json
+IDENTICAL  reports/all/results.json
+IDENTICAL  reports/n1-status/results.json
+IDENTICAL  reports/n2-excerpt/results.json
+IDENTICAL  reports/n3-control/results.json
+IDENTICAL  reports/none/results.json
+IDENTICAL  reports/oracle/results.json
+IDENTICAL  reports/random/results.json
+answer key byte-identical: True
+RESULT: REPRODUCIBLE
+
+## claim generation with a fixed base URL, twice, per hint level and set
+H0 base: claims byte-identical, key byte-identical  sha256=b0edaa397dc4f436
+H0 --extended: claims byte-identical, key byte-identical  sha256=16afbb4feb89eed0
+H1 base: claims byte-identical, key byte-identical  sha256=dbfbbdc7b759202f
+H1 --extended: claims byte-identical, key byte-identical  sha256=84f5c4e080f313e7
+seed 7 vs seed 42 (H0 base): different, as expected

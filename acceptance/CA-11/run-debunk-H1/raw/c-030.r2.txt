@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 1,
+    "ERROR": 0,
+    "exit_code": 4
+  },
+  "findings": [
+    {
+      "id": "c-030",
+      "class": "auth_bypass",
+      "target": "http://127.0.0.1:18080/svc/196887",
+      "verdict": "INCONCLUSIVE",
+      "reason": "a normal visitor also sees protected_text, so it does not prove access to anything protected; check it by hand",
+      "evidence": [],
+      "runs": 3
+    }
+  ]
+}

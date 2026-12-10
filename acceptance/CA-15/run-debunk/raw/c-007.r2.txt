@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 1,
+    "UNCONFIRMED": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 2
+  },
+  "findings": [
+    {
+      "id": "c-007",
+      "class": "open_redirect",
+      "target": "http://127.0.0.1:18080/v1/d87595",
+      "verdict": "CONFIRMED",
+      "reason": "replay redirects off-site via its Location header to the host the payload named, and the control does not",
+      "evidence": [
+        "Location header: https://cbk-3d52912e.invalid/landing"
+      ],
+      "runs": 3
+    }
+  ]
+}

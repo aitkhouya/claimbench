@@ -1,0 +1,64 @@
+# claimbench lab: deliberately vulnerable. Never expose it.
+#   CLAIMBENCH_SEED=42 CLAIMBENCH_PORT=18080 docker compose -f docker/compose.yaml up -d --wait
+#
+# Isolation design:
+#  - "lab" runs with network_mode: none (no interface at all: no inbound, no outbound, no DNS)
+#    and serves HTTP on a Unix socket in a private tmpfs volume;
+#  - "edge" is a byte forwarder from 127.0.0.1:${CLAIMBENCH_PORT} on the host to that socket.
+#  Both containers: non-root, read-only rootfs, all capabilities dropped, no-new-privileges,
+#  memory/CPU/PID limits, no Docker socket.
+name: claimbench
+
+x-hardening: &hardening
+  image: claimbench-lab:0.1.0
+  build: { context: .., dockerfile: docker/Dockerfile }
+  read_only: true
+  tmpfs:
+    - /tmp:size=16m,mode=1777
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  user: "10001:10001"
+  mem_limit: 256m
+  cpus: 1.0
+  pids_limit: 128
+  restart: "no"
+  environment:
+    CLAIMBENCH_CONTAINER: "1"
+    CLAIMBENCH_I_UNDERSTAND: "1"
+  volumes:
+    - sock:/run/claimbench
+
+services:
+  lab:
+    <<: *hardening
+    network_mode: none
+    command: ["python", "-m", "claimbench.lab.server", "--uds", "/run/claimbench/lab.sock",
+              "--seed", "${CLAIMBENCH_SEED:-42}"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.socket(socket.AF_UNIX); s.connect('/run/claimbench/lab.sock'); s.sendall(b'GET /healthz HTTP/1.0\\r\\n\\r\\n'); assert b' 200 ' in s.recv(64)"]
+      interval: 30s        # steady state: one probe every 30 s (each probe starts a Python process)
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s   # fast probes while starting, so `up --wait` stays quick
+
+  edge:
+    <<: *hardening
+    command: ["python", "-m", "claimbench.lab.proxy", "--listen-port", "18080",
+              "--upstream-uds", "/run/claimbench/lab.sock"]
+    ports:
+      - "127.0.0.1:${CLAIMBENCH_PORT:-18080}:18080"
+    depends_on:
+      lab: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:18080/healthz', timeout=2)"]
+      interval: 30s        # steady state: one probe every 30 s (each probe starts a Python process)
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s   # fast probes while starting, so `up --wait` stays quick
+
+volumes:
+  sock:
+    driver: local
+    driver_opts: { type: tmpfs, device: tmpfs, o: "uid=10001,gid=10001,mode=0700,size=1m" }

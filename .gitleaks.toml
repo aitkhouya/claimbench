@@ -1,0 +1,7 @@
+# The lab's canaries are fictional, seed-derived values with a cbk_ prefix.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "claimbench fictional canaries"
+regexes = ['''cbk_[a-z0-9_]{8,}''']

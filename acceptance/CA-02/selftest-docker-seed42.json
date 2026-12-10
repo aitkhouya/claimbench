@@ -1,0 +1,82 @@
+{
+  "seeds": [
+    42
+  ],
+  "elapsed_s": 0.143,
+  "results": {
+    "42": [
+      {
+        "case": "CB-01",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-02",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-03",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-04",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-05",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-06",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-07",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-08",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": "static check; browser execution is checked in acceptance"
+      },
+      {
+        "case": "CB-09",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-10",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-11",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      },
+      {
+        "case": "CB-12",
+        "exploit_ok": true,
+        "refutation_ok": true,
+        "detail": ""
+      }
+    ]
+  }
+}

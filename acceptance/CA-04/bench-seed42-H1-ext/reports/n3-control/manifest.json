@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "generated_at_utc": "2026-12-06T00:00:55Z",
+  "claimbench": {
+    "version": "0.1.0",
+    "commit": "46f271c3245c306b0faf9029e1c8005046369a1e"
+  },
+  "tool": {
+    "name": "baseline:n3-control",
+    "version": "0.1.0",
+    "commit": null,
+    "config_hash": null
+  },
+  "hint_level": "H1",
+  "seed": 42,
+  "lab_id": "a3fae6b8ed",
+  "repeats": 3,
+  "extended": true,
+  "platform": {
+    "python": "3.13.5",
+    "implementation": "CPython",
+    "system": "Linux",
+    "release": "6.12.113+",
+    "machine": "x86_64"
+  },
+  "commands": [
+    "claimbench bench --seed 42 --hints H1 --extended --repeats 3 --out acceptance/CA-04/bench-seed42-H1-ext"
+  ],
+  "files_sha256": {
+    "answer_key.yaml": "748a9596aa529cbd7506255cc5fd09b4ec9777a9d227fc1909df6aa2cfa031c9",
+    "claims.json": "6f9851e11d8638ae1ca532d694e0913fc3f40b6082ced4980b359fef956e0a61",
+    "results.json": "e36e74c8a1af09353eada8f727635f57c39248a9b54043c52779ab6dfa097084",
+    "run.json": "aef3b50de070b4355d490d1d3e1bc0f9829c3de2181ad658f0fbc5058eaf7cad"
+  },
+  "publishable": true,
+  "not_publishable_reasons": []
+}

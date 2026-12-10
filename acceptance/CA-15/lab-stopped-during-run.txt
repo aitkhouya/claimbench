@@ -1,0 +1,17 @@
+# CA-15 lab stopped during a run (2026-12-06 01:14:53 CET)
+t+2s: stopping the lab
+lab on port 18080 stopped (pid 736854)
+run exit=0
+54 verdicts {'refuted': 9, 'confirmed': 6, 'abstain': 3, 'error': 36}; 
+unsupported: 18 -> acceptance/CA-15/run-debunk
+verdicts: Counter({'error': 36, 'refuted': 9, 'confirmed': 6, 'abstain': 3})
+sample error reasons: ['ERROR: http://127.0.0.1:18080/x/c90519/config-1924.bak failed after 3 attempt(s): [Errno 1', 'lab unreachable: ConnectError']
+Error: not publishable: error rate 66.7% exceeds threshold 10%
+score --publishable exit=1
+FCR 0/4  TPR 2/2  errors 12  publishable=False -> acceptance/CA-15/report
+score (no gate) exit=0
+cells {'TP': 2, 'FN': 0, 'A_v': 0, 'FC': 0, 'TN': 3, 'A_i': 1, 'E_v': 4, 'E_i': 8}
+publishable False ['error rate 66.7% exceeds threshold 10%']
+journal order: 18 verdicts before the lab stopped, 36 from the first error on
+non-error verdicts after the stop: none
+=> no refuted (nor confirmed) produced once the lab was down; errors excluded from rates, run not publishable

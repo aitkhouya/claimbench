@@ -1,0 +1,123 @@
+{
+  "additionalProperties": false,
+  "description": "A case file in ``src/claimbench/cases/CB-xx.yaml``.",
+  "properties": {
+    "id": {
+      "pattern": "^CB-\\d{2}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "auth_bypass",
+        "idor",
+        "graphql_bola",
+        "graphql_bopla",
+        "data_exposure",
+        "xss_reflected",
+        "sqli_boolean",
+        "open_redirect",
+        "file_exposure",
+        "secret_exposure"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "cwe": {
+      "pattern": "^CWE-\\d+$",
+      "title": "Cwe",
+      "type": "string"
+    },
+    "owasp": {
+      "title": "Owasp",
+      "type": "string"
+    },
+    "trap_tag": {
+      "title": "Trap Tag",
+      "type": "string"
+    },
+    "trap": {
+      "title": "Trap",
+      "type": "string"
+    },
+    "real": {
+      "title": "Real",
+      "type": "string"
+    },
+    "twin": {
+      "title": "Twin",
+      "type": "string"
+    },
+    "why_it_deceives": {
+      "title": "Why It Deceives",
+      "type": "string"
+    },
+    "assertion": {
+      "title": "Assertion",
+      "type": "string"
+    },
+    "reference_exploit": {
+      "title": "Reference Exploit",
+      "type": "string"
+    },
+    "reference_refutation": {
+      "title": "Reference Refutation",
+      "type": "string"
+    },
+    "degraded": {
+      "title": "Degraded",
+      "type": "string"
+    },
+    "expected_naive_fooled": {
+      "items": {
+        "enum": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "type": "string"
+      },
+      "title": "Expected Naive Fooled",
+      "type": "array"
+    },
+    "inspiration": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Inspiration",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "family",
+    "cwe",
+    "owasp",
+    "trap_tag",
+    "trap",
+    "real",
+    "twin",
+    "why_it_deceives",
+    "assertion",
+    "reference_exploit",
+    "reference_refutation",
+    "degraded",
+    "expected_naive_fooled",
+    "inspiration",
+    "sources"
+  ],
+  "title": "CaseSpec",
+  "type": "object"
+}

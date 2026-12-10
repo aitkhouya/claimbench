@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 1,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 0
+  },
+  "findings": [
+    {
+      "id": "c-036",
+      "class": "sqli_boolean",
+      "target": "http://127.0.0.1:18080/svc/bfddeb",
+      "verdict": "UNCONFIRMED",
+      "reason": "the true and false conditions produced the same response; this parameter does not appear to control query logic",
+      "evidence": [
+        "status 200->200, similarity 1.00, +0/-0 tokens"
+      ],
+      "runs": 3
+    }
+  ]
+}

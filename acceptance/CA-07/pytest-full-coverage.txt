@@ -1,0 +1,36 @@
+........................................................................ [ 67%]
+..................................                                       [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                         Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------
+src/claimbench/__init__.py                       2      0   100%
+src/claimbench/adapters/__init__.py             14      3    79%   28-30
+src/claimbench/adapters/base.py                 20      0   100%
+src/claimbench/adapters/baselines.py            61      5    92%   49, 79, 90, 97-98
+src/claimbench/adapters/debunk.py               68      5    93%   94, 96, 121, 127-128
+src/claimbench/adapters/subprocess_json.py      44      5    89%   30, 40, 73-74, 83
+src/claimbench/catalogue.py                     13      0   100%
+src/claimbench/cli.py                          253     48    81%   50, 67-75, 110-129, 137-147, 153-158, 229, 250, 344-345, 361, 370, 385
+src/claimbench/generator.py                    131      0   100%
+src/claimbench/lab/__init__.py                   0      0   100%
+src/claimbench/lab/app.py                      236     12    95%   85, 164, 241-242, 246, 254, 265-266, 270, 272, 278, 344
+src/claimbench/lab/gql.py                       89      8    91%   61-62, 65, 93, 96, 103, 117, 123
+src/claimbench/lab/proxy.py                     34     34     0%   9-55
+src/claimbench/lab/server.py                    43     12    72%   23-24, 46-54, 65
+src/claimbench/models.py                        95      0   100%
+src/claimbench/net.py                           24      0   100%
+src/claimbench/report.py                       100      9    91%   38, 48-49, 54, 61, 116, 121, 129, 181
+src/claimbench/runner.py                        90      8    91%   27-28, 37, 70, 85-86, 112, 120
+src/claimbench/scorer.py                        79      2    97%   157, 159
+src/claimbench/selftest.py                     162      6    96%   199-200, 206, 235-236, 253
+src/claimbench/stats.py                         18      0   100%
+src/claimbench/world.py                         74      7    91%   23, 39-40, 42, 99, 104, 117
+--------------------------------------------------------------------------
+TOTAL                                         1650    164    90%
+106 passed in 54.47s
+
+real	0m55.363s
+user	0m33.589s
+sys	0m2.207s

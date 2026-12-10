@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 1,
+    "CONFIRMED": 0,
+    "UNCONFIRMED": 1,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "exit_code": 0
+  },
+  "findings": [
+    {
+      "id": "c-006",
+      "class": "open_redirect",
+      "target": "http://127.0.0.1:18080/v1/d87595",
+      "verdict": "UNCONFIRMED",
+      "reason": "replay redirects via its Location header, but to the target's own host, not off-site",
+      "evidence": [],
+      "runs": 3
+    }
+  ]
+}

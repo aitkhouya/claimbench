@@ -1,0 +1,22 @@
+## negative: tracked file modified -> --publishable must refuse
+Error: not publishable: claimbench working tree has uncommitted changes
+exit=1
+manifest commit: 00ab29d3b0c716253741363b2a946e7f0b2a3802-dirty | publishable: False | ['claimbench working tree has uncommitted changes']
+
+## manifest completeness (clean clone report)
+  claimbench.version OK  0.1.0
+  claimbench.commit  OK  00ab29d3b0c716253741363b2a946e7f0b2a3802
+  tool.version       OK  debunk 0.1.1
+  tool.commit        OK  479567219b763c30ad539ab0fcb8cc3f80db2364
+  commands           OK  2
+  hint_level         OK  H1
+  seed               OK  42
+  repeats            OK  3
+  lab_id             OK  a3fae6b8ed
+  platform           OK  {'python': '3.13.5', 'implementation': 'CPython', 'system': 'Linux', 'release': '6.12.113+', 'machine': 'x86_64'}
+  files_sha256       OK  4
+  Wilson CI present on every rate: True
+
+## forbidden absolute wording (case-insensitive) in repository and all acceptance reports
+./tests/test_report.py:1
+matches: 1 file(s)
