@@ -1,7 +1,19 @@
-# The lab's canaries are fictional, seed-derived values with a cbk_ prefix.
+# claimbench only ships fictional lab values. Every allowlisted pattern below
+# is a known non-secret, matched as narrowly as possible.
 [extend]
 useDefault = true
 
 [allowlist]
-description = "claimbench fictional canaries"
-regexes = ['''cbk_[a-z0-9_]{8,}''']
+description = "claimbench fictional canaries and known non-secrets"
+regexes = [
+  # Seed-derived lab canaries.
+  '''cbk_[a-z0-9_]{8,}''',
+  # base64("cbk_example_token"), a decoy in the lab's app.js.
+  '''^Y2JrX2V4YW1wbGVfdG9rZW4=$''',
+  # Deliberately wrong passwords used by negative-control claims.
+  '''^wrong-[0-9a-f]{6}$''',
+  # Public GPG release key of the official python Docker image.
+  '''^7169605F62C751356D054A26A821E680E5FA6305$''',
+]
+# SHA-256 digests of answer_key.yaml in report manifests (integrity hashes).
+paths = ['''(^|/)manifest\.json$''']
